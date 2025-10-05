@@ -38,7 +38,7 @@ export const adminStats = {
 
 export const users: User[] = [
     { id: '1', name: 'Dr. Evelyn Reed', email: 'e.reed@university.edu', role: 'Teacher', status: 'Active' },
-    { id: '2', name: 'John Smith', email: 'j.smith@student.edu', role: 'Student', status: 'Active' },
+    { id: '2', name: 'Vinutha Naik', email: 'v.naik@student.edu', role: 'Student', status: 'Active' },
     { id: '3', name: 'Maria Garcia', email: 'm.garcia@student.edu', role: 'Student', status: 'Active' },
     { id: '4', name: 'Mr. Alan Turing', email: 'a.turing@university.edu', role: 'Teacher', status: 'Active' },
     { id: '5', name: 'Chen Wei', email: 'c.wei@student.edu', role: 'Student', status: 'Inactive' },
@@ -47,8 +47,8 @@ export const users: User[] = [
 ];
 
 export const studentProfile = {
-    name: 'John Smith',
-    email: 'j.smith@student.edu'
+    name: 'Vinutha Naik',
+    email: 'v.naik@student.edu'
 };
 
 export const teacherProfile = {
@@ -57,19 +57,19 @@ export const teacherProfile = {
 };
 
 export const gradedAssignments: GradedAssignment[] = [
-    { id: 'ga1', studentName: 'John Smith', assignmentName: 'Thermodynamics Mid-term', subject: 'Mechanical Eng.', date: '2023-10-15', grade: 'A-', feedback: 'Excellent work on the second law analysis.' },
+    { id: 'ga1', studentName: 'Vinutha Naik', assignmentName: 'Thermodynamics Mid-term', subject: 'Mechanical Eng.', date: '2023-10-15', grade: 'A-', feedback: 'Excellent work on the second law analysis.' },
     { id: 'ga2', studentName: 'Maria Garcia', assignmentName: 'Circuit Analysis Quiz', subject: 'Electrical Eng.', date: '2023-10-12', grade: 'B+', feedback: 'Good understanding of Thevenin\'s theorem.' },
     { id: 'ga3', studentName: 'Chen Wei', assignmentName: 'Concrete Mix Design', subject: 'Civil Eng.', date: '2023-10-10', grade: 'A', feedback: 'Very well-researched and calculated mix proportions.' },
-    { id: 'ga4', studentName: 'John Smith', assignmentName: 'Lab Report 3', subject: 'Fluid Mechanics', date: '2023-10-09', grade: 'C+', feedback: 'Bernoulli equation applications need more clarity.' },
+    { id: 'ga4', studentName: 'Vinutha Naik', assignmentName: 'Lab Report 3', subject: 'Fluid Mechanics', date: '2023-10-09', grade: 'C+', feedback: 'Bernoulli equation applications need more clarity.' },
     { id: 'ga5', studentName: 'Fatima Al-Fassi', assignmentName: 'Data Structures Assignment', subject: 'Computer Science', date: '2023-10-05', grade: 'B', feedback: 'Strong algorithm implementation, but needs better complexity analysis.' },
 ];
 
 export const learningPath: LearningPathItem[] = [
-    { name: 'Statics', status: 'completed' },
-    { name: 'Dynamics', status: 'completed' },
-    { name: 'Thermodynamics', status: 'current' },
-    { name: 'Fluid Mechanics', status: 'upcoming' },
-    { name: 'Heat Transfer', status: 'upcoming' },
+    { name: 'Quantum Computing', status: 'completed' },
+    { name: 'Machine Learning', status: 'completed' },
+    { name: 'Deep Learning', status: 'current' },
+    { name: 'Reinforcement Learning', status: 'upcoming' },
+    { name: 'AI Ethics', status: 'upcoming' },
 ];
 
 export const referenceMaterials: ReferenceMaterial[] = [
