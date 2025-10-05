@@ -50,7 +50,7 @@ export const studentProfile = {
 };
 
 export const teacherProfile = {
-    name: 'Dr. Evelyn Reed',
+    name: 'Abinas V',
 };
 
 export const gradedAssignments: GradedAssignment[] = [
@@ -83,5 +83,33 @@ export const referenceMaterials: ReferenceMaterial[] = [
         grade: '8',
         textbookContent: 'This is the content of the Mathematics Grade 8 textbook.',
         questionPaperContent: 'This is the Mathematics Grade 8 question paper.'
+    },
+    {
+        id: 'ref3',
+        subject: 'Biology',
+        grade: '9',
+        textbookContent: 'This is the content of the Biology Grade 9 textbook.',
+        questionPaperContent: 'This is the Biology Grade 9 question paper.'
+    },
+    {
+        id: 'ref4',
+        subject: 'History',
+        grade: '10',
+        textbookContent: 'This is the content of the History Grade 10 textbook.',
+        questionPaperContent: 'This is the History Grade 10 question paper.'
+    },
+    {
+        id: 'ref5',
+        subject: 'Chemistry',
+        grade: '11',
+        textbookContent: 'This is the content of the Chemistry Grade 11 textbook.',
+        questionPaperContent: 'This is the Chemistry Grade 11 question paper.'
+    },
+    {
+        id: 'ref6',
+        subject: 'English',
+        grade: '10',
+        textbookContent: 'This is the content of the English Grade 10 textbook.',
+        questionPaperContent: 'This is the English Grade 10 question paper.'
     }
 ];

@@ -21,7 +21,7 @@ export default function SettingsPage() {
           <form className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Name</Label>
-              <Input id="name" defaultValue="Dr. Evelyn Reed" />
+              <Input id="name" defaultValue="Abinas V" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
