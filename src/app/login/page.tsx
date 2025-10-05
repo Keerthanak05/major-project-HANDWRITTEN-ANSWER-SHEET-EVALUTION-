@@ -47,7 +47,7 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2">
             <Logo className="h-10 w-10 text-primary" />
-            <h1 className="font-headline text-3xl font-bold">AutoGrade Pro</h1>
+            <h1 className="font-headline text-3xl font-bold">AutoGrade</h1>
           </Link>
         </div>
         <Tabs defaultValue="teacher" className="w-full">

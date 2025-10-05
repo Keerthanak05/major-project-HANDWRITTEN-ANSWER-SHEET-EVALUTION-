@@ -37,7 +37,7 @@ export default function LandingPage() {
       <header className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
           <Logo className="h-8 w-8 text-primary" />
-          <span className="font-headline text-xl font-bold">AutoGrade Pro</span>
+          <span className="font-headline text-xl font-bold">AutoGrade</span>
         </Link>
         <nav className="flex items-center gap-4">
           <Button variant="ghost" asChild>
@@ -56,7 +56,7 @@ export default function LandingPage() {
               Grading, Reimagined.
             </h1>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-              AutoGrade Pro uses cutting-edge AI to streamline your grading workflow, giving you more time to focus on what matters most: teaching.
+              AutoGrade uses cutting-edge AI to streamline your grading workflow, giving you more time to focus on what matters most: teaching.
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="lg" asChild>
@@ -85,7 +85,7 @@ export default function LandingPage() {
         <section className="container mx-auto px-4 py-16 md:py-24 lg:py-32">
           <div className="mb-12 text-center">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
-              Why Choose AutoGrade Pro?
+              Why Choose AutoGrade?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
               Discover the features that make grading faster, fairer, and more insightful.
@@ -113,9 +113,9 @@ export default function LandingPage() {
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 md:flex-row md:px-6">
           <div className="flex items-center gap-2">
             <Logo className="h-6 w-6 text-foreground" />
-            <span className="font-headline text-lg font-semibold">AutoGrade Pro</span>
+            <span className="font-headline text-lg font-semibold">AutoGrade</span>
           </div>
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} AutoGrade Pro. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} AutoGrade. All rights reserved.</p>
         </div>
       </footer>
     </div>

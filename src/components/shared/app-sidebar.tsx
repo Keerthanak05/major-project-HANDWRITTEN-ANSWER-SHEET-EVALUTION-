@@ -53,7 +53,7 @@ export function AppSidebar({ role }: AppSidebarProps) {
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2">
           <Logo className="h-8 w-8 text-primary" />
-          <span className="font-headline text-xl font-bold">AutoGrade Pro</span>
+          <span className="font-headline text-xl font-bold">AutoGrade</span>
         </Link>
       </SidebarHeader>
       <SidebarContent>

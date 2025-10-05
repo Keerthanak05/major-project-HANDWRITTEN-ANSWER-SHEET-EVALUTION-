@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/shared/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'AutoGrade Pro',
+  title: 'AutoGrade',
   description: 'AI-Powered Grading Assistant',
 };
 
