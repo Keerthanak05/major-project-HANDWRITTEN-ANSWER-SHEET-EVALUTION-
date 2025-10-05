@@ -30,20 +30,21 @@ export type ReferenceMaterial = {
 };
 
 export const adminStats = {
-    totalUsers: 156,
-    teachers: 24,
-    students: 132,
-    assessmentsGraded: 1245,
+    totalUsers: 8,
+    teachers: 2,
+    students: 5,
+    assessmentsGraded: 25,
 };
 
 export const users: User[] = [
-    { id: '1', name: 'Dr. Evelyn Reed', email: 'e.reed@university.edu', role: 'Teacher', status: 'Active' },
+    { id: '1', name: 'Abinas V', email: 'e.reed@university.edu', role: 'Teacher', status: 'Active' },
     { id: '2', name: 'Vinutha Naik', email: 'v.naik@student.edu', role: 'Student', status: 'Active' },
     { id: '3', name: 'Maria Garcia', email: 'm.garcia@student.edu', role: 'Student', status: 'Active' },
     { id: '4', name: 'Mr. Alan Turing', email: 'a.turing@university.edu', role: 'Teacher', status: 'Active' },
     { id: '5', name: 'Chen Wei', email: 'c.wei@student.edu', role: 'Student', status: 'Inactive' },
     { id: '6', name: 'Fatima Al-Fassi', email: 'f.alfassi@student.edu', role: 'Student', status: 'Active' },
     { id: '7', name: 'Admin User', email: 'admin@example.com', role: 'Admin', status: 'Active' },
+    { id: '8', name: 'Sam Wilson', email: 's.wilson@student.edu', role: 'Student', status: 'Active' },
 ];
 
 export const studentProfile = {

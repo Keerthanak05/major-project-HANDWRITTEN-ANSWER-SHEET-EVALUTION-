@@ -1,18 +1,95 @@
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Users, User, ClipboardCheck, MoreHorizontal } from 'lucide-react';
-import { adminStats, users } from '@/lib/data';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Users, User, ClipboardCheck, MoreHorizontal, UserPlus } from 'lucide-react';
+import { adminStats as initialAdminStats, users as initialUsers, User as UserType } from '@/lib/data';
 
 export default function AdminDashboardPage() {
+  const [users, setUsers] = useState<UserType[]>(initialUsers);
+  const [adminStats, setAdminStats] = useState(initialAdminStats);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState<UserType | null>(null);
+
   const stats = [
     { label: 'Total Users', value: adminStats.totalUsers, icon: Users },
     { label: 'Teachers', value: adminStats.teachers, icon: User },
     { label: 'Students', value: adminStats.students, icon: User },
     { label: 'Assessments Graded', value: adminStats.assessmentsGraded, icon: ClipboardCheck },
   ];
+
+  const handleOpenDialog = (user: UserType | null = null) => {
+    setEditingUser(user);
+    setDialogOpen(true);
+  };
+
+  const handleCloseDialog = () => {
+    setEditingUser(null);
+    setDialogOpen(false);
+  };
+
+  const handleSaveUser = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const updatedUser = {
+      id: editingUser ? editingUser.id : (users.length + 1).toString(),
+      name: formData.get('name') as string,
+      email: formData.get('email') as string,
+      role: formData.get('role') as 'Teacher' | 'Student' | 'Admin',
+      status: formData.get('status') as 'Active' | 'Inactive',
+    };
+
+    let newUsers: UserType[];
+    if (editingUser) {
+      newUsers = users.map((u) => (u.id === updatedUser.id ? updatedUser : u));
+    } else {
+      newUsers = [...users, updatedUser];
+    }
+    setUsers(newUsers);
+
+    // Update stats
+    setAdminStats({
+        ...adminStats,
+        totalUsers: newUsers.length,
+        teachers: newUsers.filter(u => u.role === 'Teacher').length,
+        students: newUsers.filter(u => u.role === 'Student').length,
+    });
+
+    handleCloseDialog();
+  };
+
+  const handleDeleteUser = (userId: string) => {
+    const newUsers = users.filter((u) => u.id !== userId);
+    setUsers(newUsers);
+     // Update stats
+     setAdminStats({
+        ...adminStats,
+        totalUsers: newUsers.length,
+        teachers: newUsers.filter(u => u.role === 'Teacher').length,
+        students: newUsers.filter(u => u.role === 'Student').length,
+    });
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -36,8 +113,13 @@ export default function AdminDashboardPage() {
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">User Management</CardTitle>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+                <CardTitle className="font-headline">User Management</CardTitle>
+            </div>
+            <Button onClick={() => handleOpenDialog()}>
+                <UserPlus className="mr-2 h-4 w-4" /> Add User
+            </Button>
         </CardHeader>
         <CardContent>
           <Table>
@@ -63,7 +145,7 @@ export default function AdminDashboardPage() {
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={user.status === 'Active' ? 'default' : 'destructive'} className="bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400">
+                    <Badge variant={user.status === 'Active' ? 'default' : 'destructive'} className={user.status === 'Active' ? 'bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400' : 'bg-red-500/20 text-red-700 dark:bg-red-500/10 dark:text-red-400'}>
                       {user.status}
                     </Badge>
                   </TableCell>
@@ -76,9 +158,8 @@ export default function AdminDashboardPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem>Deactivate</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleOpenDialog(user)}>Edit</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDeleteUser(user.id)} className="text-destructive">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -88,6 +169,58 @@ export default function AdminDashboardPage() {
           </Table>
         </CardContent>
       </Card>
+      
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{editingUser ? 'Edit User' : 'Add New User'}</DialogTitle>
+            <DialogDescription>
+              {editingUser ? 'Update the user details below.' : 'Enter the details of the new user below.'}
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSaveUser}>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="name" className="text-right">Name</Label>
+                <Input id="name" name="name" defaultValue={editingUser?.name || ''} className="col-span-3" required/>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="email" className="text-right">Email</Label>
+                <Input id="email" name="email" type="email" defaultValue={editingUser?.email || ''} className="col-span-3" required/>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="role" className="text-right">Role</Label>
+                <Select name="role" defaultValue={editingUser?.role || 'Student'}>
+                    <SelectTrigger className="col-span-3">
+                        <SelectValue placeholder="Select a role" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Admin">Admin</SelectItem>
+                        <SelectItem value="Teacher">Teacher</SelectItem>
+                        <SelectItem value="Student">Student</SelectItem>
+                    </SelectContent>
+                </Select>
+              </div>
+               <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="status" className="text-right">Status</Label>
+                <Select name="status" defaultValue={editingUser?.status || 'Active'}>
+                    <SelectTrigger className="col-span-3">
+                        <SelectValue placeholder="Select a status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Active">Active</SelectItem>
+                        <SelectItem value="Inactive">Inactive</SelectItem>
+                    </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button type="button" variant="ghost" onClick={handleCloseDialog}>Cancel</Button>
+              <Button type="submit">{editingUser ? 'Save Changes' : 'Add User'}</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

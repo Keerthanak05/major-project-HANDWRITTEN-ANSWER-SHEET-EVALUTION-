@@ -23,7 +23,6 @@ type NavLink = {
 const navLinks: Record<'admin' | 'teacher' | 'student', NavLink[]> = {
   admin: [
     { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutGrid },
-    { href: '/admin/users', label: 'Users', icon: Users },
     { href: '/admin/settings', label: 'Settings', icon: Settings },
   ],
   teacher: [
