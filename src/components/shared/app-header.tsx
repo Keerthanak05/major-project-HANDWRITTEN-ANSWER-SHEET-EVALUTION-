@@ -20,24 +20,34 @@ import { usePathname } from 'next/navigation';
 export function AppHeader() {
   const { isMobile } = useSidebar();
   const pathname = usePathname();
-  const avatarImage = PlaceHolderImages.find((img) => img.id === 'user-avatar');
   
-  const getProfile = () => {
+  const getProfileAndAvatar = () => {
     if (pathname.startsWith('/teacher')) {
-        return teacherProfile;
+        return {
+            profile: teacherProfile,
+            avatar: PlaceHolderImages.find((img) => img.id === 'teacher-avatar')
+        };
     }
     if (pathname.startsWith('/student')) {
-        return studentProfile;
+        return {
+            profile: studentProfile,
+            avatar: PlaceHolderImages.find((img) => img.id === 'student-avatar')
+        };
     }
     if (pathname.startsWith('/admin')) {
-        // Assuming there's an admin user or a generic fallback.
         const adminUser = users.find(u => u.role === 'Admin');
-        return adminUser || { name: 'Admin User', email: 'admin@example.com' };
+        return {
+            profile: adminUser || { name: 'Admin User', email: 'admin@example.com' },
+            avatar: PlaceHolderImages.find((img) => img.id === 'user-avatar')
+        };
     }
-    return { name: 'User', email: 'user@example.com' };
+    return {
+        profile: { name: 'User', email: 'user@example.com' },
+        avatar: PlaceHolderImages.find((img) => img.id === 'user-avatar')
+    };
   }
 
-  const userProfile = getProfile();
+  const { profile: userProfile, avatar: avatarImage } = getProfileAndAvatar();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
