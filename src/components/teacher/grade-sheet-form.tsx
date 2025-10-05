@@ -7,10 +7,11 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { WebcamCapture } from './webcam-capture';
-import { Bot, FileUp, Loader2, Lightbulb } from 'lucide-react';
+import { Bot, FileUp, Loader2, Lightbulb, ClipboardPaste } from 'lucide-react';
 import type { ReferenceMaterial } from '@/lib/data';
 import { gradeAnswerSheet, GradeAnswerSheetOutput } from '@/ai/flows/grade-answer-sheets';
 import { useToast } from '@/hooks/use-toast';
+import { Textarea } from '../ui/textarea';
 
 interface GradeSheetFormProps {
   referenceMaterials: ReferenceMaterial[];
@@ -150,11 +151,18 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
                 <Card className="bg-accent/20">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2 font-headline">
-                        <span className="text-4xl">{result.grade}</span>
-                        <span>Official Grade</span>
+                          <span className="text-4xl">{result.grade}</span>
+                          <span>Official Grade</span>
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
+                        <div className="space-y-2">
+                          <h3 className="flex items-center gap-2 font-semibold">
+                              <ClipboardPaste className="h-5 w-5 text-primary" />
+                              Extracted Text
+                          </h3>
+                          <Textarea readOnly value={result.extractedText} className="h-32 resize-none bg-background/50" />
+                        </div>
                         <div className="space-y-2">
                         <h3 className="flex items-center gap-2 font-semibold">
                             <Lightbulb className="h-5 w-5 text-primary" />

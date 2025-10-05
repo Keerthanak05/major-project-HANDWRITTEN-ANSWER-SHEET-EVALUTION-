@@ -28,6 +28,7 @@ export type GradeAnswerSheetInput = z.infer<typeof GradeAnswerSheetInputSchema>;
 const GradeAnswerSheetOutputSchema = z.object({
   grade: z.string().describe('The grade assigned to the answer sheet.'),
   reasoning: z.string().describe('The reasoning behind the assigned grade.'),
+  extractedText: z.string().describe('The extracted handwritten text from the answer sheet image.'),
 });
 export type GradeAnswerSheetOutput = z.infer<typeof GradeAnswerSheetOutputSchema>;
 
@@ -41,14 +42,16 @@ const prompt = ai.definePrompt({
   output: {schema: GradeAnswerSheetOutputSchema},
   prompt: `You are an AI assistant that grades student answer sheets based on a provided question paper, optional reference textbook, and student grade.
 
-Grade the answer sheet based on the question paper and reference textbook (if provided). Explain your reasoning for the assigned grade.
+First, extract all the handwritten text from the provided answer sheet image.
+Then, grade the answer sheet based on the question paper and reference textbook (if provided).
+Provide a final grade and a detailed reasoning for the assigned grade based on the extracted text.
 
 Question Paper: {{{questionPaper}}}
 Reference Textbook: {{{referenceTextbook}}}
 Student Grade: {{{grade}}}
 Answer Sheet: {{media url=answerSheetDataUri}}
 
-Grade and Reasoning:
+Your response must include the extracted text, the final grade, and the reasoning.
 `,
 });
 

@@ -3,6 +3,8 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Camera, Check, RefreshCcw } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 interface WebcamCaptureProps {
   onCapture: (dataUri: string) => void;
@@ -11,24 +13,10 @@ interface WebcamCaptureProps {
 export function WebcamCapture({ onCapture }: WebcamCaptureProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | undefined>(undefined);
   const [isCameraOn, setIsCameraOn] = useState(false);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
-
-  const startCamera = useCallback(async () => {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-        setIsCameraOn(true);
-        setCapturedImage(null);
-      } catch (error) {
-        console.error('Error accessing webcam:', error);
-        alert('Could not access webcam. Please check permissions and try again.');
-      }
-    }
-  }, []);
+  const { toast } = useToast();
 
   const stopCamera = useCallback(() => {
     if (videoRef.current && videoRef.current.srcObject) {
@@ -39,9 +27,35 @@ export function WebcamCapture({ onCapture }: WebcamCaptureProps) {
     setIsCameraOn(false);
   }, []);
 
+  const startCamera = useCallback(async () => {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        setHasCameraPermission(true);
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+        setIsCameraOn(true);
+        setCapturedImage(null);
+      } catch (error) {
+        console.error('Error accessing webcam:', error);
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Camera Access Denied',
+          description: 'Please enable camera permissions in your browser settings to use this app.',
+        });
+      }
+    }
+  }, [toast]);
+
   useEffect(() => {
-    return () => stopCamera();
-  }, [stopCamera]);
+    // Automatically try to start the camera on mount
+    startCamera();
+    return () => {
+      stopCamera();
+    };
+  }, [startCamera, stopCamera]);
 
   const handleCapture = () => {
     const video = videoRef.current;
@@ -66,25 +80,36 @@ export function WebcamCapture({ onCapture }: WebcamCaptureProps) {
   };
 
   const handleRetake = () => {
+    setCapturedImage(null);
     startCamera();
   };
 
-  if (!isCameraOn && !capturedImage) {
-    return (
-      <div className="flex h-64 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed">
-        <Camera className="h-12 w-12 text-muted-foreground" />
-        <p className="mt-2 text-sm text-muted-foreground">Click to start camera</p>
-        <Button onClick={startCamera} className="mt-4">
-          Start Camera
-        </Button>
-      </div>
-    );
+  if (hasCameraPermission === false) {
+     return (
+        <Alert variant="destructive">
+          <AlertTitle>Camera Access Required</AlertTitle>
+          <AlertDescription>
+            Please allow camera access in your browser settings to use this feature.
+          </AlertDescription>
+        </Alert>
+     )
   }
 
   return (
     <div className="relative w-full overflow-hidden rounded-lg border">
-      {isCameraOn && <video ref={videoRef} autoPlay playsInline className="h-auto w-full" />}
-      {capturedImage && <img src={capturedImage} alt="Captured" className="h-auto w-full" />}
+      <div className="w-full aspect-video bg-muted flex items-center justify-center">
+        {!capturedImage && <video ref={videoRef} autoPlay playsInline muted className={cn('h-auto w-full', { 'hidden': !isCameraOn })} />}
+        {capturedImage && <img src={capturedImage} alt="Captured" className="h-auto w-full" />}
+        {!isCameraOn && !capturedImage && (
+            <div className="flex flex-col items-center justify-center">
+                 <Camera className="h-12 w-12 text-muted-foreground" />
+                 <p className="mt-2 text-sm text-muted-foreground">Camera is off</p>
+                 <Button onClick={startCamera} className="mt-4">
+                    Start Camera
+                </Button>
+            </div>
+        )}
+      </div>
       <canvas ref={canvasRef} className="hidden" />
 
       <div className="absolute bottom-0 left-0 right-0 flex justify-center bg-black/50 p-4">
