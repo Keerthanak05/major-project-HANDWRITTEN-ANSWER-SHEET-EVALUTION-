@@ -12,7 +12,7 @@ import {
 import { Logo } from '@/components/shared/logo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Users, BookUser, GraduationCap, Settings } from 'lucide-react';
+import { LayoutGrid, Users, BookUser, GraduationCap, Settings, User } from 'lucide-react';
 
 type NavLink = {
   href: string;
