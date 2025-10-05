@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Camera, Check, RefreshCcw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { cn } from '@/lib/utils';
 
 interface WebcamCaptureProps {
   onCapture: (dataUri: string) => void;
