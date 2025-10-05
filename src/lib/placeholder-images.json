@@ -9,7 +9,7 @@
     {
       "id": "user-avatar",
       "description": "A placeholder avatar for a user.",
-      "imageUrl": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MzU0NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.postimg.cc/DZ6kD3Qt/sir.jpg",
       "imageHint": "portrait"
     },
     {
@@ -21,7 +21,7 @@
     {
       "id": "teacher-avatar",
       "description": "A placeholder avatar for a teacher.",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718882-33ee16ddf3a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0ZWFjaGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzU5NjMxMDE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.postimg.cc/DZ6kD3Qt/sir.jpg",
       "imageHint": "teacher portrait"
     }
   ]

@@ -43,6 +43,7 @@ export const users: User[] = [
     { id: '4', name: 'Mr. Alan Turing', email: 'a.turing@university.edu', role: 'Teacher', status: 'Active' },
     { id: '5', name: 'Chen Wei', email: 'c.wei@student.edu', role: 'Student', status: 'Inactive' },
     { id: '6', name: 'Fatima Al-Fassi', email: 'f.alfassi@student.edu', role: 'Student', status: 'Active' },
+    { id: '7', name: 'Admin User', email: 'admin@example.com', role: 'Admin', status: 'Active' },
 ];
 
 export const studentProfile = {
@@ -56,62 +57,55 @@ export const teacherProfile = {
 };
 
 export const gradedAssignments: GradedAssignment[] = [
-    { id: 'ga1', studentName: 'John Smith', assignmentName: 'Algebra Mid-term', subject: 'Mathematics', date: '2023-10-15', grade: 'A-', feedback: 'Excellent work on quadratic equations.' },
-    { id: 'ga2', studentName: 'Maria Garcia', assignmentName: 'Cell Biology Quiz', subject: 'Biology', date: '2023-10-12', grade: 'B+', feedback: 'Good understanding of mitosis.' },
-    { id: 'ga3', studentName: 'Chen Wei', assignmentName: 'World War II Essay', subject: 'History', date: '2023-10-10', grade: 'A', feedback: 'Very well-researched and argued.' },
-    { id: 'ga4', studentName: 'John Smith', assignmentName: 'Lab Report 3', subject: 'Chemistry', date: '2023-10-09', grade: 'C+', feedback: 'Calculations need to be more precise.' },
-    { id: 'ga5', studentName: 'Fatima Al-Fassi', assignmentName: 'Literary Analysis', subject: 'English', date: '2023-10-05', grade: 'B', feedback: 'Strong thesis, but needs more textual evidence.' },
+    { id: 'ga1', studentName: 'John Smith', assignmentName: 'Thermodynamics Mid-term', subject: 'Mechanical Eng.', date: '2023-10-15', grade: 'A-', feedback: 'Excellent work on the second law analysis.' },
+    { id: 'ga2', studentName: 'Maria Garcia', assignmentName: 'Circuit Analysis Quiz', subject: 'Electrical Eng.', date: '2023-10-12', grade: 'B+', feedback: 'Good understanding of Thevenin\'s theorem.' },
+    { id: 'ga3', studentName: 'Chen Wei', assignmentName: 'Concrete Mix Design', subject: 'Civil Eng.', date: '2023-10-10', grade: 'A', feedback: 'Very well-researched and calculated mix proportions.' },
+    { id: 'ga4', studentName: 'John Smith', assignmentName: 'Lab Report 3', subject: 'Fluid Mechanics', date: '2023-10-09', grade: 'C+', feedback: 'Bernoulli equation applications need more clarity.' },
+    { id: 'ga5', studentName: 'Fatima Al-Fassi', assignmentName: 'Data Structures Assignment', subject: 'Computer Science', date: '2023-10-05', grade: 'B', feedback: 'Strong algorithm implementation, but needs better complexity analysis.' },
 ];
 
 export const learningPath: LearningPathItem[] = [
-    { name: 'Algebra Basics', status: 'completed' },
-    { name: 'Linear Equations', status: 'completed' },
-    { name: 'Quadratic Functions', status: 'current' },
-    { name: 'Polynomials', status: 'upcoming' },
-    { name: 'Calculus Intro', status: 'upcoming' },
+    { name: 'Statics', status: 'completed' },
+    { name: 'Dynamics', status: 'completed' },
+    { name: 'Thermodynamics', status: 'current' },
+    { name: 'Fluid Mechanics', status: 'upcoming' },
+    { name: 'Heat Transfer', status: 'upcoming' },
 ];
 
 export const referenceMaterials: ReferenceMaterial[] = [
     {
         id: 'ref1',
-        subject: 'Physics',
-        grade: '10',
-        textbookContent: 'This is the content of the Physics Grade 10 textbook.',
-        questionPaperContent: 'This is the Physics Grade 10 question paper.'
+        subject: 'Mechanical Engineering',
+        grade: 'Year 2',
+        textbookContent: 'Fundamentals of Thermodynamics textbook content.',
+        questionPaperContent: 'Thermodynamics mid-term question paper.'
     },
     {
         id: 'ref2',
-        subject: 'Mathematics',
-        grade: '8',
-        textbookContent: 'This is the content of the Mathematics Grade 8 textbook.',
-        questionPaperContent: 'This is the Mathematics Grade 8 question paper.'
+        subject: 'Electrical Engineering',
+        grade: 'Year 2',
+        textbookContent: 'Electric Circuits textbook content.',
+        questionPaperContent: 'Circuit Analysis I question paper.'
     },
     {
         id: 'ref3',
-        subject: 'Biology',
-        grade: '9',
-        textbookContent: 'This is the content of the Biology Grade 9 textbook.',
-        questionPaperContent: 'This is the Biology Grade 9 question paper.'
+        subject: 'Civil Engineering',
+        grade: 'Year 3',
+        textbookContent: 'Design of Concrete Structures textbook content.',
+        questionPaperContent: 'Concrete Technology question paper.'
     },
     {
         id: 'ref4',
-        subject: 'History',
-        grade: '10',
-        textbookContent: 'This is the content of the History Grade 10 textbook.',
-        questionPaperContent: 'This is the History Grade 10 question paper.'
+        subject: 'Computer Science',
+        grade: 'Year 2',
+        textbookContent: 'Data Structures and Algorithms textbook content.',
+        questionPaperContent: 'Data Structures final exam paper.'
     },
     {
         id: 'ref5',
-        subject: 'Chemistry',
-        grade: '11',
-        textbookContent: 'This is the content of the Chemistry Grade 11 textbook.',
-        questionPaperContent: 'This is the Chemistry Grade 11 question paper.'
+        subject: 'Fluid Mechanics',
+        grade: 'Year 2',
+        textbookContent: 'Fundamentals of Fluid Mechanics textbook content.',
+        questionPaperContent: 'Fluid Mechanics Quiz 2 paper.'
     },
-    {
-        id: 'ref6',
-        subject: 'English',
-        grade: '10',
-        textbookContent: 'This is the content of the English Grade 10 textbook.',
-        questionPaperContent: 'This is the English Grade 10 question paper.'
-    }
 ];
