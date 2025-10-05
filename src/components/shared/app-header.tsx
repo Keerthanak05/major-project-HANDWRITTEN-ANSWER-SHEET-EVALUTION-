@@ -14,11 +14,30 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { ThemeToggle } from './theme-toggle';
-import { teacherProfile } from '@/lib/data';
+import { teacherProfile, studentProfile, users } from '@/lib/data';
+import { usePathname } from 'next/navigation';
 
 export function AppHeader() {
   const { isMobile } = useSidebar();
+  const pathname = usePathname();
   const avatarImage = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+  
+  const getProfile = () => {
+    if (pathname.startsWith('/teacher')) {
+        return teacherProfile;
+    }
+    if (pathname.startsWith('/student')) {
+        return studentProfile;
+    }
+    if (pathname.startsWith('/admin')) {
+        // Assuming there's an admin user or a generic fallback.
+        const adminUser = users.find(u => u.role === 'Admin');
+        return adminUser || { name: 'Admin User', email: 'admin@example.com' };
+    }
+    return { name: 'User', email: 'user@example.com' };
+  }
+
+  const userProfile = getProfile();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
@@ -32,15 +51,15 @@ export function AppHeader() {
           <Button variant="ghost" className="relative h-10 w-10 rounded-full">
             <Avatar className="h-10 w-10">
               {avatarImage && <AvatarImage src={avatarImage.imageUrl} alt="User Avatar" data-ai-hint={avatarImage.imageHint} />}
-              <AvatarFallback>U</AvatarFallback>
+              <AvatarFallback>{userProfile.name.charAt(0)}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">{teacherProfile.name}</p>
-              <p className="text-xs leading-none text-muted-foreground">user@example.com</p>
+              <p className="text-sm font-medium leading-none">{userProfile.name}</p>
+              <p className="text-xs leading-none text-muted-foreground">{userProfile.email}</p>
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />

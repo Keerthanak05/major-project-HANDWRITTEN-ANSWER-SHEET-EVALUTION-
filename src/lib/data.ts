@@ -2,7 +2,7 @@ export type User = {
     id: string;
     name: string;
     email: string;
-    role: 'Teacher' | 'Student';
+    role: 'Teacher' | 'Student' | 'Admin';
     status: 'Active' | 'Inactive';
 };
 
@@ -47,10 +47,12 @@ export const users: User[] = [
 
 export const studentProfile = {
     name: 'John Smith',
+    email: 'j.smith@student.edu'
 };
 
 export const teacherProfile = {
     name: 'Abinas V',
+    email: 'e.reed@university.edu'
 };
 
 export const gradedAssignments: GradedAssignment[] = [
