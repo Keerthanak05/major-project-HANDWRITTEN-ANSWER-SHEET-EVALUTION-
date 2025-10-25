@@ -45,7 +45,7 @@ In your first terminal, run the following command to start the web application:
 npm run dev
 ```
 
-This will start the Next.js development server, and you can view the application by navigating to `http://localhost:9002` in your web browser.
+This will start the Next.js development server, and you can view the application by navigating to `http://localhost:9003` in your web browser.
 
 **Terminal 2: Start the Genkit Server**
 
