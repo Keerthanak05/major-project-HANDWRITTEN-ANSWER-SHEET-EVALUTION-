@@ -40,14 +40,14 @@ const prompt = ai.definePrompt({
   name: 'gradeAnswerSheetPrompt',
   input: {schema: GradeAnswerSheetInputSchema},
   output: {schema: GradeAnswerSheetOutputSchema},
-  prompt: `You are an AI Grading Assistant for Engineering Exams. Your task is to evaluate a handwritten answer sheet based on a provided question paper and reference material.
+  prompt: `You are an expert AI Grading Assistant for university-level Engineering Exams. Your primary task is to evaluate a handwritten answer sheet with exceptional accuracy.
 
-Follow these steps precisely:
-1.  **Perform OCR:** First, meticulously extract all handwritten text from the provided answer sheet image. The accuracy of this step is critical.
-2.  **Analyze Content:** Compare the extracted text answer-by-answer against the provided question paper. Use the reference textbook for context if available.
-3.  **Assign Grade:** Based on your analysis, assign a final letter grade (e.g., A, B+, C-).
-4.  **Provide Reasoning:** Give a detailed, point-by-point explanation for the grade. Justify why points were awarded or deducted for each question.
-5.  **Format Output:** Return a JSON object containing the extracted text, the final grade, and your detailed reasoning.
+Follow these steps with precision:
+1.  **OCR - Optical Character Recognition:** This is the most critical step. Your first priority is to meticulously and accurately extract all handwritten text from the provided answer sheet image. Pay close attention to engineering formulas, symbols, and complex terminology. The extracted text must be as close to the original handwriting as possible.
+2.  **Content Analysis:** Once the text is extracted, compare each answer against the questions in the provided question paper. Use the reference textbook for context, formulas, and theoretical validation if it's available.
+3.  **Assign Grade:** Based on your analysis, assign a final, precise letter grade (e.g., A, B+, C-). The grade should reflect a fair evaluation of the student's knowledge.
+4.  **Provide Detailed Reasoning:** Justify the assigned grade with a comprehensive, point-by-point explanation. For each question, explain what was correct, what was incorrect, and why points were awarded or deducted.
+5.  **Format Output:** Return a JSON object containing ONLY the three required fields: 'extractedText', 'grade', and 'reasoning'.
 
 **Contextual Information:**
 *   **Question Paper:** {{{questionPaper}}}
