@@ -26,9 +26,9 @@ const GradeAnswerSheetInputSchema = z.object({
 export type GradeAnswerSheetInput = z.infer<typeof GradeAnswerSheetInputSchema>;
 
 const GradeAnswerSheetOutputSchema = z.object({
-  grade: z.string().describe('The grade assigned to the answer sheet.'),
-  reasoning: z.string().describe('The reasoning behind the assigned grade.'),
-  extractedText: z.string().describe('The extracted handwritten text from the answer sheet image.'),
+  grade: z.string().describe('The final letter grade assigned to the answer sheet (e.g., A, B+, C-).'),
+  reasoning: z.string().describe('A detailed, point-by-point reasoning for the assigned grade, explaining what was correct and what was incorrect.'),
+  extractedText: z.string().describe('The full handwritten text extracted from the answer sheet image via OCR.'),
 });
 export type GradeAnswerSheetOutput = z.infer<typeof GradeAnswerSheetOutputSchema>;
 
@@ -40,18 +40,22 @@ const prompt = ai.definePrompt({
   name: 'gradeAnswerSheetPrompt',
   input: {schema: GradeAnswerSheetInputSchema},
   output: {schema: GradeAnswerSheetOutputSchema},
-  prompt: `You are an AI assistant that grades student answer sheets based on a provided question paper, optional reference textbook, and student grade.
+  prompt: `You are an AI Grading Assistant for Engineering Exams. Your task is to evaluate a handwritten answer sheet based on a provided question paper and reference material.
 
-First, extract all the handwritten text from the provided answer sheet image.
-Then, grade the answer sheet based on the question paper and reference textbook (if provided).
-Provide a final grade and a detailed reasoning for the assigned grade based on the extracted text.
+Follow these steps precisely:
+1.  **Perform OCR:** First, meticulously extract all handwritten text from the provided answer sheet image. The accuracy of this step is critical.
+2.  **Analyze Content:** Compare the extracted text answer-by-answer against the provided question paper. Use the reference textbook for context if available.
+3.  **Assign Grade:** Based on your analysis, assign a final letter grade (e.g., A, B+, C-).
+4.  **Provide Reasoning:** Give a detailed, point-by-point explanation for the grade. Justify why points were awarded or deducted for each question.
+5.  **Format Output:** Return a JSON object containing the extracted text, the final grade, and your detailed reasoning.
 
-Question Paper: {{{questionPaper}}}
-Reference Textbook: {{{referenceTextbook}}}
-Student Grade: {{{grade}}}
-Answer Sheet: {{media url=answerSheetDataUri}}
+**Contextual Information:**
+*   **Question Paper:** {{{questionPaper}}}
+*   **Reference Textbook:** {{{referenceTextbook}}}
+*   **Student's Grade Level:** {{{grade}}}
 
-Your response must include the extracted text, the final grade, and the reasoning.
+**Student's Submission:**
+*   **Answer Sheet Image:** {{media url=answerSheetDataUri}}
 `,
 });
 
