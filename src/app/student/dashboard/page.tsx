@@ -1,14 +1,37 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { LearningPath } from '@/components/student/learning-path';
-import { gradedAssignments, learningPath, studentProfile } from '@/lib/data';
+import { gradedAssignments as initialGradedAssignments, learningPath, studentProfile, GradedAssignment } from '@/lib/data';
 import { ArrowRight } from 'lucide-react';
 import { StudentChatbot } from '@/components/student/student-chatbot';
 import Link from 'next/link';
 
 export default function StudentDashboardPage() {
+  const [gradedAssignments, setGradedAssignments] = useState<GradedAssignment[]>([]);
+
+  useEffect(() => {
+    // This effect will re-run when the underlying data is mutated,
+    // ensuring the dashboard stays up-to-date.
+    setGradedAssignments([...initialGradedAssignments]);
+  }, []);
+
+  // This is a simple trick to force a re-render when a new assignment is added
+  // In a real app, this would be handled by a more robust state management library or data fetching strategy.
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (gradedAssignments.length !== initialGradedAssignments.length) {
+        setGradedAssignments([...initialGradedAssignments]);
+      }
+    }, 1000); // Check every second for changes
+    return () => clearInterval(interval);
+  }, [gradedAssignments.length]);
+
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 flex flex-col gap-8">

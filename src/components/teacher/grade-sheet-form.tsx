@@ -29,7 +29,11 @@ const FileUploadArea = ({ id, label, acceptedFiles, onFileChange, fileName }: { 
     </div>
 );
 
-export function GradeSheetForm() {
+interface GradeSheetFormProps {
+  onAssignmentGraded: () => void;
+}
+
+export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   const { toast } = useToast();
   const [answerSheetDataUri, setAnswerSheetDataUri] = useState<string | null>(null);
   const [questionPaperDataUri, setQuestionPaperDataUri] = useState<string | null>(null);
@@ -131,6 +135,7 @@ export function GradeSheetForm() {
       description: `The graded assignment has been added to the history.`,
     });
     setIsSaved(true);
+    onAssignmentGraded(); // Notify the parent component
   };
 
   const handleDownloadReport = () => {
@@ -315,7 +320,7 @@ export function GradeSheetForm() {
                                             </AccordionTrigger>
                                             <AccordionContent className="space-y-4">
                                                 <div>
-                                                    <h4 className="font-semibold mb-2">Extracted Student Answer:</h4>
+                                                    <h4 className="font-semibold mb-2">Student's Answer:</h4>
                                                     <div className="rounded-md border bg-background/50 p-3 text-sm">
                                                         {item.extractedAnswer}
                                                     </div>

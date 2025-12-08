@@ -1,7 +1,7 @@
 'use client';
 
 import { GradeSheetForm } from '@/components/teacher/grade-sheet-form';
-import { gradedAssignments, teacherProfile } from '@/lib/data';
+import { gradedAssignments as initialGradedAssignments, teacherProfile } from '@/lib/data';
 import {
   Card,
   CardContent,
@@ -22,18 +22,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { GradedAssignment } from '@/lib/data';
 
 export default function TeacherDashboardPage() {
-  // Use state to make the component dynamic
-  const [assignments, setAssignments] = useState<GradedAssignment[]>([]);
+  const [assignments, setAssignments] = useState<GradedAssignment[]>(initialGradedAssignments);
 
-  // useEffect to sync with the (potentially updated) global data source
-  useEffect(() => {
-    setAssignments(gradedAssignments);
+  const handleAssignmentGraded = useCallback(() => {
+    // This forces the component to re-read the updated data from the source
+    setAssignments([...initialGradedAssignments]);
   }, []);
-
 
   return (
     <div className="flex flex-col gap-8">
@@ -52,7 +50,7 @@ export default function TeacherDashboardPage() {
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         <TabsContent value="grade">
-          <GradeSheetForm />
+          <GradeSheetForm onAssignmentGraded={handleAssignmentGraded} />
         </TabsContent>
         <TabsContent value="history">
           <Card>
