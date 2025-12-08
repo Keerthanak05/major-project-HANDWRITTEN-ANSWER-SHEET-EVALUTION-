@@ -25,29 +25,33 @@ export function AppHeader() {
     if (pathname.startsWith('/teacher')) {
         return {
             profile: teacherProfile,
-            avatar: PlaceHolderImages.find((img) => img.id === 'teacher-avatar')
+            avatar: PlaceHolderImages.find((img) => img.id === 'teacher-avatar'),
+            role: 'teacher'
         };
     }
     if (pathname.startsWith('/student')) {
         return {
             profile: studentProfile,
-            avatar: PlaceHolderImages.find((img) => img.id === 'student-avatar')
+            avatar: PlaceHolderImages.find((img) => img.id === 'student-avatar'),
+            role: 'student'
         };
     }
     if (pathname.startsWith('/admin')) {
         const adminUser = users.find(u => u.role === 'Admin');
         return {
             profile: adminUser || { name: 'Admin User', email: 'admin@example.com' },
-            avatar: PlaceHolderImages.find((img) => img.id === 'user-avatar')
+            avatar: PlaceHolderImages.find((img) => img.id === 'user-avatar'),
+            role: 'admin'
         };
     }
     return {
         profile: { name: 'User', email: 'user@example.com' },
-        avatar: PlaceHolderImages.find((img) => img.id === 'user-avatar')
+        avatar: PlaceHolderImages.find((img) => img.id === 'user-avatar'),
+        role: 'student'
     };
   }
 
-  const { profile: userProfile, avatar: avatarImage } = getProfileAndAvatar();
+  const { profile: userProfile, avatar: avatarImage, role } = getProfileAndAvatar();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
@@ -73,8 +77,14 @@ export function AppHeader() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          {role !== 'admin' && (
+            <DropdownMenuItem asChild>
+              <Link href={`/${role}/profile`}>Profile</Link>
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem asChild>
+            <Link href={`/${role}/settings`}>Settings</Link>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href="/login">Log out</Link>
