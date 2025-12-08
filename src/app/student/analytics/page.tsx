@@ -25,32 +25,29 @@ export default function AnalyticsPage() {
         <p className="text-muted-foreground">Your personal space for insights, challenges, and growth.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
-            <Card>
-                <CardHeader>
-                <CardTitle>Performance Insights</CardTitle>
-                <CardDescription>Your grade distribution across all assignments.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <PerformanceChart data={studentAssignments} />
-                </CardContent>
-            </Card>
-        </div>
-        <div className="lg:col-span-1">
-            <Card>
-                <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Puzzle /> Quizzes & Puzzles</CardTitle>
-                <CardDescription>Challenge yourself and solidify your knowledge.</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col items-center justify-center text-center p-8">
-                    <BrainCircuit className="h-16 w-16 text-primary mb-4" />
-                    <h3 className="text-lg font-semibold">Ready for a challenge?</h3>
-                    <p className="text-muted-foreground text-sm mb-6">Test your understanding of recent topics with a quick quiz.</p>
-                    <Button>Start Topic Quiz</Button>
-                </CardContent>
-            </Card>
-        </div>
+      <div className="grid grid-cols-1 gap-8">
+        <Card>
+            <CardHeader>
+            <CardTitle>Performance Insights</CardTitle>
+            <CardDescription>Your grade distribution across all assignments.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <PerformanceChart data={studentAssignments} />
+            </CardContent>
+        </Card>
+        
+        <Card>
+            <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Puzzle /> Quizzes & Puzzles</CardTitle>
+            <CardDescription>Challenge yourself and solidify your knowledge.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center justify-center text-center p-8">
+                <BrainCircuit className="h-16 w-16 text-primary mb-4" />
+                <h3 className="text-lg font-semibold">Ready for a challenge?</h3>
+                <p className="text-muted-foreground text-sm mb-6">Test your understanding of recent topics with a quick quiz.</p>
+                <Button>Start Topic Quiz</Button>
+            </CardContent>
+        </Card>
       </div>
       
       <Card>

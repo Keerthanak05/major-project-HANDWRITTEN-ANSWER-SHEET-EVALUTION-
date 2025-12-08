@@ -36,7 +36,7 @@ export function PerformanceChart({ data }: PerformanceChartProps) {
   };
 
   return (
-    <div className="h-[250px] w-full">
+    <div className="h-[300px] w-full">
         <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} accessibilityLayer>
