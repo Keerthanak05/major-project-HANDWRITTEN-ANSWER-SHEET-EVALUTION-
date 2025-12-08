@@ -145,8 +145,8 @@ export default function AdminDashboardPage() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        <Card className="xl:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <Card className="lg:col-span-2">
             <CardHeader className="flex flex-row items-center justify-between">
                 <div>
                     <CardTitle className="font-headline">User Management</CardTitle>
@@ -205,7 +205,7 @@ export default function AdminDashboardPage() {
             </CardContent>
         </Card>
 
-        <Card className="xl:col-span-1">
+        <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
               <BookCopy />
@@ -320,5 +320,3 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
-
-    

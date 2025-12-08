@@ -44,7 +44,7 @@ export default function TeacherDashboardPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="grade">
+      <Tabs defaultValue="grade" className="w-full">
         <TabsList className="grid w-full grid-cols-2 md:w-[400px]">
           <TabsTrigger value="grade">Grade Sheet</TabsTrigger>
           <TabsTrigger value="history">History</TabsTrigger>
