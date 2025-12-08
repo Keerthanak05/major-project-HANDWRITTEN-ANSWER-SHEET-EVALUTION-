@@ -44,14 +44,12 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   const [referenceTextbookName, setReferenceTextbookName] = useState<string | null>(null);
 
   const [assignmentName, setAssignmentName] = useState('');
-  const [studentId, setStudentId] = useState('');
+  const [studentName, setStudentName] = useState('');
   const [subject, setSubject] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<GradeAnswerSheetOutput | null>(null);
   const [activeTab, setActiveTab] = useState<'webcam' | 'upload'>('webcam');
   const [isSaved, setIsSaved] = useState(false);
-
-  const students = users.filter(u => u.role === 'Student');
 
   const createHandleFileChange = (
     setDataUri: (dataUri: string | null) => void,
@@ -78,7 +76,7 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   };
 
   const handleSubmit = async () => {
-    if (!answerSheetDataUri || !questionPaperDataUri || !assignmentName || !subject) {
+    if (!answerSheetDataUri || !questionPaperDataUri || !assignmentName || !subject || !studentName) {
       toast({
         title: 'Missing Information',
         description: 'Please provide all required assignment details and files.',
@@ -112,22 +110,18 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   };
 
   const handleSaveResult = () => {
-    if (!result || !assignmentName || !subject) return;
-
-    const student = users.find(u => u.id === studentId);
-    if (!student) {
+    if (!result || !assignmentName || !subject || !studentName) {
         toast({
-            title: 'Student not selected',
-            description: 'Please select a student to save the result.',
+            title: 'Student Name is missing',
+            description: 'Please enter a student name to save the result.',
             variant: 'destructive',
         });
         return;
     }
 
-
     addGradedAssignment({
       id: `ga-${Date.now()}`,
-      studentName: student.name,
+      studentName: studentName,
       assignmentName,
       subject,
       date: new Date().toLocaleDateString('en-CA'),
@@ -147,7 +141,6 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   const handleDownloadReport = () => {
     if (!result) return;
   
-    const studentName = users.find(u => u.id === studentId)?.name || 'N/A';
     const reportContent = `
       <html>
         <head>
@@ -232,17 +225,12 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
                       onChange={(e) => setSubject(e.target.value)} 
                   />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
-                 <Select onValueChange={setStudentId} value={studentId}>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Select Student" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {students.map(student => (
-                            <SelectItem key={student.id} value={student.id}>{student.name}</SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+               <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
+                 <Input 
+                      placeholder="Student Name" 
+                      value={studentName} 
+                      onChange={(e) => setStudentName(e.target.value)} 
+                  />
               </div>
               <FileUploadArea
                 id="question-paper-upload"
