@@ -15,12 +15,17 @@ const GradeAnswerSheetInputSchema = z.object({
   answerSheetDataUri: z
     .string()
     .describe(
-      'A photo of the handwritten answer sheet, as a data URI that must include a MIME type and use Base64 encoding. Expected format: data:<mimetype>;base64,<encoded_data>.'
+      'A photo or PDF of the handwritten answer sheet, as a data URI.'
     ),
-  questionPaper: z
+  questionPaperDataUri: z
     .string()
-    .describe('The question paper for the answer sheet, including questions and marks for each.'),
-  referenceTextbook: z.string().optional().describe('Optional reference textbook for additional context.'),
+    .describe(
+      'A file (PDF, PNG, JPG) of the question paper, as a data URI.'
+    ),
+  referenceTextbookDataUri: z
+    .string()
+    .optional()
+    .describe('Optional file (PDF, PNG, JPG) of a reference textbook, as a data URI.'),
   grade: z.string().optional().describe('Optional Grade of the student.'),
 });
 export type GradeAnswerSheetInput = z.infer<typeof GradeAnswerSheetInputSchema>;
@@ -38,7 +43,7 @@ const GradeAnswerSheetOutputSchema = z.object({
   extractedText: z.string().describe('The full handwritten text extracted from the answer sheet image via OCR.'),
   questionByQuestionBreakdown: z.array(QuestionEvaluationSchema).describe("An array containing a detailed breakdown of each question's evaluation."),
 });
-export type GradeAnswerSheetOutput = z.infer<typeof GradeAnswerSheetOutputSchema>;
+export type GradeAnswerSheetOutput = z_infer<typeof GradeAnswerSheetOutputSchema>;
 
 export async function gradeAnswerSheet(input: GradeAnswerSheetInput): Promise<GradeAnswerSheetOutput> {
   return gradeAnswerSheetFlow(input);
@@ -51,8 +56,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert AI Grading Assistant for university-level Engineering Exams. Your primary task is to evaluate a handwritten answer sheet with exceptional accuracy and provide a detailed, question-by-question breakdown.
 
 Follow these steps with precision:
-1.  **OCR - Optical Character Recognition:** First, meticulously and accurately extract all handwritten text from the provided answer sheet image. The extracted text must be as close to the original handwriting as possible. Store this full text in the 'extractedText' field.
-2.  **Identify Questions:** Parse the 'questionPaper' to identify each individual question and its maximum possible marks.
+1.  **OCR - Optical Character Recognition:** First, meticulously and accurately extract all handwritten text from the provided answer sheet file. The extracted text must be as close to the original handwriting as possible. Store this full text in the 'extractedText' field.
+2.  **Identify Questions:** Parse the 'questionPaper' file to identify each individual question and its maximum possible marks.
 3.  **Question-by-Question Analysis:** For each question from the paper, locate the corresponding answer in the extracted handwritten text.
 4.  **Evaluate Each Answer:** Evaluate each answer individually based on the question, the provided reference textbook (if available), and general engineering knowledge.
 5.  **Assign Score & Feedback for Each Question:** For each question, you MUST:
@@ -64,12 +69,12 @@ Follow these steps with precision:
 8.  **Format Output:** Return a JSON object containing ALL the required fields as defined in the output schema.
 
 **Contextual Information:**
-*   **Question Paper (with marks):** {{{questionPaper}}}
-*   **Reference Textbook:** {{{referenceTextbook}}}
 *   **Student's Grade Level:** {{{grade}}}
 
-**Student's Submission:**
-*   **Answer Sheet Image:** {{media url=answerSheetDataUri}}
+**Student's Submission & Context Files:**
+*   **Answer Sheet:** {{media url=answerSheetDataUri}}
+*   **Question Paper:** {{media url=questionPaperDataUri}}
+*   **Reference Textbook:** {{#if referenceTextbookDataUri}}{{media url=referenceTextbookDataUri}}{{/if}}
 `,
 });
 

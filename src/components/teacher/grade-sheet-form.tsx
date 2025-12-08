@@ -6,29 +6,54 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { WebcamCapture } from './webcam-capture';
-import { Bot, FileUp, Loader2, Lightbulb, ClipboardPaste, ChevronDown } from 'lucide-react';
+import { Bot, FileUp, Loader2, ClipboardPaste, UploadCloud } from 'lucide-react';
 import { gradeAnswerSheet, GradeAnswerSheetOutput } from '@/ai/flows/grade-answer-sheets';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Badge } from '../ui/badge';
+import { cn } from '@/lib/utils';
+
+
+const FileUploadArea = ({ id, label, acceptedFiles, onFileChange, fileName }: { id: string, label: string, acceptedFiles: string, onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void, fileName: string | null }) => (
+    <div className="rounded-lg border border-dashed p-6">
+        <div className="flex flex-col items-center gap-2 text-center">
+            <UploadCloud className="h-10 w-10 text-muted-foreground" />
+            <Label htmlFor={id} className="cursor-pointer text-primary hover:underline">
+                {fileName ? `File selected: ${fileName}` : label}
+            </Label>
+            <p className="text-xs text-muted-foreground">{acceptedFiles}</p>
+            <Input id={id} type="file" className="sr-only" onChange={onFileChange} accept={acceptedFiles} />
+        </div>
+    </div>
+);
 
 export function GradeSheetForm() {
   const { toast } = useToast();
   const [answerSheetDataUri, setAnswerSheetDataUri] = useState<string | null>(null);
-  const [questionPaper, setQuestionPaper] = useState('');
-  const [referenceTextbook, setReferenceTextbook] = useState('');
+  const [questionPaperDataUri, setQuestionPaperDataUri] = useState<string | null>(null);
+  const [referenceTextbookDataUri, setReferenceTextbookDataUri] = useState<string | null>(null);
+
+  const [answerSheetName, setAnswerSheetName] = useState<string | null>(null);
+  const [questionPaperName, setQuestionPaperName] = useState<string | null>(null);
+  const [referenceTextbookName, setReferenceTextbookName] = useState<string | null>(null);
+
   const [grade, setGrade] = useState('');
   const [subject, setSubject] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<GradeAnswerSheetOutput | null>(null);
   const [activeTab, setActiveTab] = useState<'webcam' | 'upload'>('webcam');
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const createHandleFileChange = (
+    setDataUri: (dataUri: string | null) => void,
+    setFileName: (fileName: string | null) => void
+  ) => (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setAnswerSheetDataUri(e.target?.result as string);
+        setDataUri(e.target?.result as string);
+        setFileName(file.name);
         setResult(null);
       };
       reader.readAsDataURL(file);
@@ -37,14 +62,15 @@ export function GradeSheetForm() {
 
   const handleCapture = (dataUri: string) => {
     setAnswerSheetDataUri(dataUri);
+    setAnswerSheetName('webcam_capture.jpg');
     setResult(null);
   };
 
   const handleSubmit = async () => {
-    if (!answerSheetDataUri || !questionPaper) {
+    if (!answerSheetDataUri || !questionPaperDataUri) {
       toast({
         title: 'Missing Information',
-        description: 'Please provide an answer sheet and the question paper content.',
+        description: 'Please provide an answer sheet and the question paper.',
         variant: 'destructive',
       });
       return;
@@ -56,8 +82,8 @@ export function GradeSheetForm() {
     try {
       const aiResult = await gradeAnswerSheet({
         answerSheetDataUri,
-        questionPaper,
-        referenceTextbook,
+        questionPaperDataUri,
+        referenceTextbookDataUri: referenceTextbookDataUri || undefined,
         grade,
       });
 
@@ -96,18 +122,19 @@ export function GradeSheetForm() {
                       onChange={(e) => setSubject(e.target.value)} 
                   />
               </div>
-              <Textarea 
-                  placeholder="Paste the Question Paper text here, including questions and marks for each..." 
-                  value={questionPaper} 
-                  onChange={(e) => setQuestionPaper(e.target.value)}
-                  className="h-32"
-                  required
+              <FileUploadArea
+                id="question-paper-upload"
+                label="Upload Question Paper"
+                acceptedFiles="application/pdf, image/png, image/jpeg"
+                onFileChange={createHandleFileChange(setQuestionPaperDataUri, setQuestionPaperName)}
+                fileName={questionPaperName}
               />
-              <Textarea 
-                  placeholder="Paste Reference Textbook content here (Optional)..." 
-                  value={referenceTextbook}
-                  onChange={(e) => setReferenceTextbook(e.target.value)}
-                  className="h-32"
+              <FileUploadArea
+                id="reference-textbook-upload"
+                label="Upload Reference Textbook (Optional)"
+                acceptedFiles="application/pdf, image/png, image/jpeg"
+                onFileChange={createHandleFileChange(setReferenceTextbookDataUri, setReferenceTextbookName)}
+                fileName={referenceTextbookName}
               />
           </div>
 
@@ -123,21 +150,18 @@ export function GradeSheetForm() {
             )}
 
             {activeTab === 'upload' && (
-              <div className="rounded-lg border border-dashed p-6">
-                <div className="flex flex-col items-center gap-2 text-center">
-                    <FileUp className="h-10 w-10 text-muted-foreground" />
-                    <Label htmlFor="file-upload" className="cursor-pointer text-primary hover:underline">
-                    Click to upload a file
-                    </Label>
-                    <p className="text-xs text-muted-foreground">PNG, JPG or PDF</p>
-                    <Input id="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept="image/png, image/jpeg, application/pdf"/>
-                </div>
-              </div>
+               <FileUploadArea
+                    id="answer-sheet-upload"
+                    label="Upload Answer Sheet"
+                    acceptedFiles="application/pdf, image/png, image/jpeg"
+                    onFileChange={createHandleFileChange(setAnswerSheetDataUri, setAnswerSheetName)}
+                    fileName={answerSheetName}
+                />
             )}
             {answerSheetDataUri && !result && <p className="text-sm text-green-600">Answer sheet ready for grading.</p>}
           </div>
 
-          <Button onClick={handleSubmit} disabled={isLoading || !answerSheetDataUri || !questionPaper} className="w-full text-lg py-6">
+          <Button onClick={handleSubmit} disabled={isLoading || !answerSheetDataUri || !questionPaperDataUri} className="w-full text-lg py-6">
             {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Bot className="mr-2 h-5 w-5" />}
             Grade with AI
           </Button>
