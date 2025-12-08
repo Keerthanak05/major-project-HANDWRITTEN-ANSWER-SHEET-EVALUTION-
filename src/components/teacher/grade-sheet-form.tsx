@@ -141,42 +141,55 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   const handleDownloadReport = () => {
     if (!result) return;
   
+    const studentName = users.find(u => u.id === studentId)?.name || 'N/A';
     const reportContent = `
       <html>
         <head>
-          <title>Grading Report - ${subject}</title>
+          <title>Grading Report: ${assignmentName}</title>
           <style>
-            body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
-            h1, h2, h3 { color: #333; }
-            .result-header { background-color: #f2f2f2; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
-            .question { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
-            .feedback { background-color: #fffbe6; border-left: 4px solid #facc15; padding: 10px; margin-top: 10px; }
-            .answer { background-color: #f9fafb; padding: 10px; border: 1px solid #e5e7eb; border-radius: 4px; margin-top: 10px; white-space: pre-wrap; }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; padding: 20px; color: #333; }
+            .container { max-width: 800px; margin: auto; }
+            h1, h2, h3 { color: #111; }
+            .report-header { background-color: #f0f5ff; border: 1px solid #d6e4ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+            .report-header h1 { margin: 0; font-size: 2em; }
+            .report-header .grade { font-size: 3.5em; font-weight: bold; color: #1d4ed8; margin: 10px 0; }
+            .report-details { text-align: center; margin-top: 15px; color: #555; }
+            .question-item { border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 15px; }
+            .feedback, .answer { padding: 12px; border-radius: 6px; margin-top: 8px; }
+            .answer { background-color: #f9fafb; border: 1px solid #e5e7eb; }
+            .feedback { background-color: #fffbe6; border-left: 4px solid #facc15; }
+            pre { white-space: pre-wrap; word-wrap: break-word; background-color: #f9fafb; padding: 15px; border-radius: 5px; border: 1px solid #eee; }
           </style>
         </head>
         <body>
-          <div class="result-header">
-            <h1>Evaluation Report</h1>
-            <p><strong>Subject:</strong> ${subject || 'N/A'}</p>
-            <p><strong>Overall Grade:</strong> <h2>${result.overallGrade}</h2></p>
-          </div>
-  
-          <h2>Question-by-Question Breakdown</h2>
-          ${result.questionByQuestionBreakdown.map(item => `
-            <div class="question">
-              <h3>${item.question} (Score: ${item.score})</h3>
-              <h4>Student's Answer:</h4>
-              <div class="answer">${item.extractedAnswer}</div>
-              <h4>AI Feedback:</h4>
-              <div class="feedback">${item.feedback}</div>
+          <div class="container">
+            <div class="report-header">
+              <h1>Evaluation Report</h1>
+              <p class="grade">${result.overallGrade}</p>
+              <div class="report-details">
+                <strong>Assignment:</strong> ${assignmentName}<br/>
+                <strong>Subject:</strong> ${subject}<br/>
+                <strong>Student:</strong> ${studentName}
+              </div>
             </div>
-          `).join('')}
   
-          <h2>Overall Summary & Reasoning</h2>
-          <p>${result.overallReasoning}</p>
+            <h2>Question-by-Question Breakdown</h2>
+            ${result.questionByQuestionBreakdown.map(item => `
+              <div class="question-item">
+                <h3>${item.question} (Score: ${item.score})</h3>
+                <h4>Student's Answer:</h4>
+                <div class="answer">${item.extractedAnswer}</div>
+                <h4>AI Feedback:</h4>
+                <div class="feedback">${item.feedback}</div>
+              </div>
+            `).join('')}
+  
+            <h2>Overall Summary & Reasoning</h2>
+            <p>${result.overallReasoning}</p>
 
-          <h2>Full Extracted Text (OCR)</h2>
-          <pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f9fafb; padding: 15px; border-radius: 5px; border: 1px solid #eee;">${result.extractedText}</pre>
+            <h2>Full Extracted Text (OCR)</h2>
+            <pre>${result.extractedText}</pre>
+          </div>
         </body>
       </html>
     `;
@@ -185,7 +198,7 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `grading-report-${subject.replace(/\s+/g, '-') || 'evaluation'}.html`;
+    a.download = `grading-report-${assignmentName.replace(/\s+/g, '-')}.html`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

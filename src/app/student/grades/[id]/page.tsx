@@ -18,17 +18,20 @@ export default function GradeDetailsPage() {
 
     const handleDownloadReport = () => {
         if (!assignment?.fullReport) return;
-        const { fullReport, subject, assignmentName } = assignment;
-
+        const { fullReport, subject, assignmentName, studentName } = assignment;
+    
         const reportContent = `
           <html>
             <head>
-              <title>Grading Report - ${subject} - ${assignmentName}</title>
+              <title>Grading Report: ${assignmentName}</title>
               <style>
                 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; padding: 20px; color: #333; }
                 .container { max-width: 800px; margin: auto; }
                 h1, h2, h3 { color: #111; }
-                .report-header { background-color: #f0f5ff; border: 1px solid #d6e4ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+                .report-header { background-color: #f0f5ff; border: 1px solid #d6e4ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+                .report-header h1 { margin: 0; font-size: 2em; }
+                .report-header .grade { font-size: 3.5em; font-weight: bold; color: #1d4ed8; margin: 10px 0; }
+                .report-details { text-align: center; margin-top: 15px; color: #555; }
                 .question-item { border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 15px; }
                 .feedback, .answer { padding: 12px; border-radius: 6px; margin-top: 8px; }
                 .answer { background-color: #f9fafb; border: 1px solid #e5e7eb; }
@@ -39,9 +42,13 @@ export default function GradeDetailsPage() {
             <body>
               <div class="container">
                 <div class="report-header">
-                  <h1>Evaluation Report: ${assignmentName}</h1>
-                  <p><strong>Subject:</strong> ${subject}</p>
-                  <p><strong>Overall Grade:</strong> <span style="font-size: 1.5em; font-weight: bold;">${fullReport.overallGrade}</span></p>
+                  <h1>Evaluation Report</h1>
+                  <p class="grade">${fullReport.overallGrade}</p>
+                  <div class="report-details">
+                    <strong>Assignment:</strong> ${assignmentName}<br/>
+                    <strong>Subject:</strong> ${subject}<br/>
+                    <strong>Student:</strong> ${studentName}
+                  </div>
                 </div>
       
                 <h2>Question-by-Question Breakdown</h2>
