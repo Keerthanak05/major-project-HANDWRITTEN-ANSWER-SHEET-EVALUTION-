@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {Part} from '@genkit-ai/google-genai';
 
 const UploadReferenceMaterialInputSchema = z.object({
   textbookDataUri: z
@@ -41,29 +42,43 @@ export async function uploadReferenceMaterial(
   return uploadReferenceMaterialFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'uploadReferenceMaterialPrompt',
-  input: {schema: UploadReferenceMaterialInputSchema},
-  output: {schema: UploadReferenceMaterialOutputSchema},
-  prompt: `You are an expert educational material processing agent.
-
-You will receive a textbook and a question paper, and your task is to confirm their successful upload and processing.
-
-Grade: {{{grade}}}
-Subject: {{{subject}}}
-Textbook: {{media url=textbookDataUri}}
-Question Paper: {{media url=questionPaperDataUri}}`,
-});
-
 const uploadReferenceMaterialFlow = ai.defineFlow(
   {
     name: 'uploadReferenceMaterialFlow',
     inputSchema: UploadReferenceMaterialInputSchema,
     outputSchema: UploadReferenceMaterialOutputSchema,
   },
-  async input => {
+  async (input: UploadReferenceMaterialInput) => {
     try {
-      const {output} = await prompt(input);
+      const {grade, subject, textbookDataUri, questionPaperDataUri} = input;
+      const [textbookMime, textbookData] = textbookDataUri.split(';base64,');
+      const [questionPaperMime, questionPaperData] = questionPaperDataUri.split(';base64,');
+
+      const prompt: Part[] = [
+        {
+          text: `You are an expert educational material processing agent.
+
+You will receive a textbook and a question paper, and your task is to confirm their successful upload and processing.
+
+Grade: ${grade}
+Subject: ${subject}
+`,
+        },
+        {
+          media: {
+            url: textbookDataUri,
+          },
+        },
+        {
+          media: {
+            url: questionPaperDataUri,
+          },
+        },
+      ];
+
+      await ai.generate({
+        prompt,
+      });
       // Ideally, implement logic here to store the textbook and question paper data
       // For now, just return a success message
       return {
