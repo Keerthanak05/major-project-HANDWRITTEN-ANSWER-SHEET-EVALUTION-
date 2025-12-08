@@ -17,8 +17,15 @@ const StudentChatbotInputSchema = z.object({
 });
 export type StudentChatbotInput = z.infer<typeof StudentChatbotInputSchema>;
 
+const RecommendedResourceSchema = z.object({
+  title: z.string().describe('The title of the recommended resource.'),
+  url: z.string().url().describe('The direct URL to the resource.'),
+  source: z.string().describe('The source of the resource (e.g., YouTube, Coursera, Wikipedia).'),
+});
+
 const StudentChatbotOutputSchema = z.object({
   response: z.string().describe('The chatbot\'s response to the student.'),
+  recommendedResources: z.array(RecommendedResourceSchema).optional().describe('A list of recommended learning resources related to the query.'),
 });
 export type StudentChatbotOutput = z.infer<typeof StudentChatbotOutputSchema>;
 
@@ -32,13 +39,15 @@ const prompt = ai.definePrompt({
   output: {schema: StudentChatbotOutputSchema},
   prompt: `You are a friendly and helpful AI tutor for engineering students. Your goal is to assist students with their questions about their studies. Be encouraging and provide clear, concise explanations.
 
+After providing a direct answer, you MUST find 2-3 relevant, high-quality learning resources from public sources like YouTube, Wikipedia, Coursera, or educational websites. For each resource, provide a clear title, a direct URL, and the source.
+
 Conversation History:
 {{{context}}}
 
 Student's Question:
 {{{query}}}
 
-Your Response:
+Your Response & Resources:
 `,
 });
 

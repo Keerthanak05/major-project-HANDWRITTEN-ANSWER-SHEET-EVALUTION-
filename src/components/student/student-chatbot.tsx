@@ -5,14 +5,25 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Bot, Loader2, Send } from 'lucide-react';
-import { studentChatbot } from '@/ai/flows/student-chatbot';
+import { Bot, Loader2, Send, Youtube, BookOpen } from 'lucide-react';
+import { studentChatbot, StudentChatbotOutput } from '@/ai/flows/student-chatbot';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
+
+type RecommendedResource = NonNullable<StudentChatbotOutput['recommendedResources']>[0];
 
 type Message = {
   role: 'user' | 'bot';
   text: string;
+  resources?: RecommendedResource[];
+};
+
+const ResourceIcon = ({ source, className }: { source: string; className?: string }) => {
+  if (source.toLowerCase().includes('youtube')) {
+    return <Youtube className={cn("h-4 w-4", className)} />;
+  }
+  return <BookOpen className={cn("h-4 w-4", className)} />;
 };
 
 export function StudentChatbot() {
@@ -32,7 +43,11 @@ export function StudentChatbot() {
     try {
       const context = messages.map(m => `${m.role}: ${m.text}`).join('\n');
       const result = await studentChatbot({ query: input, context });
-      const botMessage: Message = { role: 'bot', text: result.response };
+      const botMessage: Message = { 
+        role: 'bot', 
+        text: result.response,
+        resources: result.recommendedResources,
+      };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error('Chatbot error:', error);
@@ -59,7 +74,7 @@ export function StudentChatbot() {
       </CardHeader>
       <CardContent className="flex-1 overflow-hidden p-0">
         <ScrollArea className="h-full max-h-[calc(100vh-350px)] p-6">
-          <div className="space-y-4">
+          <div className="space-y-6">
             {messages.map((message, index) => (
               <div
                 key={index}
@@ -68,15 +83,38 @@ export function StudentChatbot() {
                 })}
               >
                 {message.role === 'bot' && <Bot className="h-6 w-6 shrink-0 text-primary" />}
-                <div
-                  className={cn(
-                    'max-w-xs rounded-lg p-3 text-sm lg:max-w-sm',
-                    message.role === 'user'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted'
+                <div className="flex flex-col gap-2">
+                  <div
+                    className={cn(
+                      'max-w-xs rounded-lg p-3 text-sm lg:max-w-sm',
+                      message.role === 'user'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted'
+                    )}
+                  >
+                    {message.text}
+                  </div>
+
+                  {message.resources && message.resources.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                        <h4 className="text-xs font-semibold text-muted-foreground">Recommended Resources:</h4>
+                        {message.resources.map((resource, rIndex) => (
+                           <Link href={resource.url} target="_blank" rel="noopener noreferrer" key={rIndex}>
+                             <Card className="hover:bg-accent/50 transition-colors">
+                                <CardContent className="p-3">
+                                    <div className="flex items-center gap-3">
+                                        <ResourceIcon source={resource.source} className="text-muted-foreground" />
+                                        <div className="flex-1">
+                                            <p className="text-sm font-medium truncate">{resource.title}</p>
+                                            <p className="text-xs text-muted-foreground">{resource.source}</p>
+                                        </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                           </Link>
+                        ))}
+                    </div>
                   )}
-                >
-                  {message.text}
                 </div>
               </div>
             ))}
