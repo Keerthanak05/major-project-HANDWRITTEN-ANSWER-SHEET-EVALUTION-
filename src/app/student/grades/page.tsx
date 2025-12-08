@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, FileText } from 'lucide-react';
 import { gradedAssignments, studentProfile } from '@/lib/data';
+import Link from 'next/link';
 
 export default function GradesPage() {
   const studentAssignments = gradedAssignments.filter(a => a.studentName === studentProfile.name);
@@ -53,8 +54,10 @@ export default function GradesPage() {
                   </TableCell>
                   <TableCell>{assignment.date}</TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="sm">
-                      View Details <ArrowRight className="ml-2 h-4 w-4" />
+                    <Button variant="ghost" size="sm" asChild>
+                      <Link href={`/student/grades/${assignment.id}`}>
+                        View Details <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
                     </Button>
                   </TableCell>
                 </TableRow>

@@ -6,14 +6,15 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { WebcamCapture } from './webcam-capture';
-import { Bot, FileUp, Loader2, ClipboardPaste, UploadCloud, Download } from 'lucide-react';
+import { Bot, FileUp, Loader2, ClipboardPaste, UploadCloud, Download, CheckCircle } from 'lucide-react';
 import { gradeAnswerSheet, GradeAnswerSheetOutput } from '@/ai/flows/grade-answer-sheets';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '../ui/badge';
-import { cn } from '@/lib/utils';
-
+import { addGradedAssignment } from '@/lib/data';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { users } from '@/lib/data';
 
 const FileUploadArea = ({ id, label, acceptedFiles, onFileChange, fileName }: { id: string, label: string, acceptedFiles: string, onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void, fileName: string | null }) => (
     <div className="rounded-lg border border-dashed p-6">
@@ -38,11 +39,16 @@ export function GradeSheetForm() {
   const [questionPaperName, setQuestionPaperName] = useState<string | null>(null);
   const [referenceTextbookName, setReferenceTextbookName] = useState<string | null>(null);
 
+  const [assignmentName, setAssignmentName] = useState('');
+  const [studentId, setStudentId] = useState('');
   const [grade, setGrade] = useState('');
   const [subject, setSubject] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<GradeAnswerSheetOutput | null>(null);
   const [activeTab, setActiveTab] = useState<'webcam' | 'upload'>('webcam');
+  const [isSaved, setIsSaved] = useState(false);
+
+  const students = users.filter(u => u.role === 'Student');
 
   const createHandleFileChange = (
     setDataUri: (dataUri: string | null) => void,
@@ -55,6 +61,7 @@ export function GradeSheetForm() {
         setDataUri(e.target?.result as string);
         setFileName(file.name);
         setResult(null);
+        setIsSaved(false);
       };
       reader.readAsDataURL(file);
     }
@@ -64,13 +71,14 @@ export function GradeSheetForm() {
     setAnswerSheetDataUri(dataUri);
     setAnswerSheetName('webcam_capture.jpg');
     setResult(null);
+    setIsSaved(false);
   };
 
   const handleSubmit = async () => {
-    if (!answerSheetDataUri || !questionPaperDataUri) {
+    if (!answerSheetDataUri || !questionPaperDataUri || !studentId || !assignmentName || !subject) {
       toast({
         title: 'Missing Information',
-        description: 'Please provide an answer sheet and the question paper.',
+        description: 'Please select a student and provide all required assignment details.',
         variant: 'destructive',
       });
       return;
@@ -78,6 +86,7 @@ export function GradeSheetForm() {
 
     setIsLoading(true);
     setResult(null);
+    setIsSaved(false);
 
     try {
       const aiResult = await gradeAnswerSheet({
@@ -98,6 +107,30 @@ export function GradeSheetForm() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleSaveResult = () => {
+    if (!result || !studentId || !assignmentName || !subject) return;
+
+    const student = users.find(u => u.id === studentId);
+    if (!student) return;
+
+    addGradedAssignment({
+      id: `ga-${Date.now()}`,
+      studentName: student.name,
+      assignmentName,
+      subject,
+      date: new Date().toLocaleDateString('en-CA'),
+      grade: result.overallGrade,
+      feedback: result.overallReasoning,
+      fullReport: result,
+    });
+
+    toast({
+      title: 'Result Saved!',
+      description: `The graded assignment has been added to the history.`,
+    });
+    setIsSaved(true);
   };
 
   const handleDownloadReport = () => {
@@ -164,16 +197,33 @@ export function GradeSheetForm() {
         <CardContent className="space-y-8">
           <div className="space-y-4">
               <h3 className="text-lg font-semibold">1. Enter Grading Context</h3>
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Select onValueChange={setStudentId} value={studentId}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Select Student" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {students.map(student => (
+                                <SelectItem key={student.id} value={student.id}>{student.name}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    <Input 
+                      placeholder="Assignment Name (e.g., Mid-Term Exam)" 
+                      value={assignmentName} 
+                      onChange={(e) => setAssignmentName(e.target.value)} 
+                  />
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Input 
+                      placeholder="Subject (e.g., Data Structures)" 
+                      value={subject} 
+                      onChange={(e) => setSubject(e.target.value)} 
+                  />
                   <Input 
                       placeholder="Grade or Year (e.g., Year 2)" 
                       value={grade} 
                       onChange={(e) => setGrade(e.target.value)} 
-                  />
-                   <Input 
-                      placeholder="Subject (e.g., Data Structures)" 
-                      value={subject} 
-                      onChange={(e) => setSubject(e.target.value)} 
                   />
               </div>
               <FileUploadArea
@@ -232,15 +282,21 @@ export function GradeSheetForm() {
                 {result && (
                     <Card className="bg-accent/20 border-accent">
                         <CardHeader>
-                            <div className="flex items-center justify-between">
+                            <div className="flex flex-wrap items-center justify-between gap-4">
                                 <div>
                                     <CardDescription>Overall Grade</CardDescription>
                                     <CardTitle className="text-4xl font-bold">{result.overallGrade}</CardTitle>
                                 </div>
-                                <Button onClick={handleDownloadReport} variant="outline">
-                                    <Download className="mr-2 h-4 w-4"/>
-                                    Download Report
-                                </Button>
+                                <div className="flex gap-2">
+                                     <Button onClick={handleDownloadReport} variant="outline">
+                                        <Download className="mr-2 h-4 w-4"/>
+                                        Download Report
+                                    </Button>
+                                    <Button onClick={handleSaveResult} disabled={isSaved}>
+                                        {isSaved ? <CheckCircle className="mr-2 h-4 w-4" /> : null}
+                                        {isSaved ? 'Saved to History' : 'Save Result'}
+                                    </Button>
+                                </div>
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-6">

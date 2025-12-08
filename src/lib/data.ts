@@ -1,3 +1,5 @@
+import type { GradeAnswerSheetOutput } from "@/ai/flows/grade-answer-sheets";
+
 export type User = {
     id: string;
     name: string;
@@ -12,8 +14,9 @@ export type GradedAssignment = {
     assignmentName: string;
     subject: string;
     date: string;
-    grade: string;
-    feedback: string;
+    grade: string; // This is the overallGrade from the AI output
+    feedback: string; // This is the overallReasoning from the AI output
+    fullReport?: GradeAnswerSheetOutput; // The entire AI evaluation result
 };
 
 export type LearningPathItem = {
@@ -57,7 +60,7 @@ export const teacherProfile = {
     email: 'e.reed@university.edu'
 };
 
-export const gradedAssignments: GradedAssignment[] = [
+export let gradedAssignments: GradedAssignment[] = [
     { id: 'ga1', studentName: 'Vinutha Naik', assignmentName: 'Thermodynamics Mid-term', subject: 'Mechanical Eng.', date: '2023-10-15', grade: 'A-', feedback: 'Excellent work on the second law analysis.' },
     { id: 'ga2', studentName: 'Maria Garcia', assignmentName: 'Circuit Analysis Quiz', subject: 'Electrical Eng.', date: '2023-10-12', grade: 'B+', feedback: 'Good understanding of Thevenin\'s theorem.' },
     { id: 'ga3', studentName: 'Chen Wei', assignmentName: 'Concrete Mix Design', subject: 'Civil Eng.', date: '2023-10-10', grade: 'A', feedback: 'Very well-researched and calculated mix proportions.' },
@@ -65,6 +68,11 @@ export const gradedAssignments: GradedAssignment[] = [
     { id: 'ga5', studentName: 'Fatima Al-Fassi', assignmentName: 'Data Structures Assignment', subject: 'Computer Science', date: '2023-10-05', grade: 'B', feedback: 'Strong algorithm implementation, but needs better complexity analysis.' },
     { id: 'ga6', studentName: 'Vinutha Naik', assignmentName: 'Quantum Physics Intro', subject: 'Physics', date: '2023-10-02', grade: 'A', feedback: 'Great job.' },
 ];
+
+// Function to add a new graded assignment to the list
+export const addGradedAssignment = (assignment: GradedAssignment) => {
+    gradedAssignments.unshift(assignment);
+};
 
 export const learningPath: LearningPathItem[] = [
     { name: 'Quantum Computing', status: 'completed' },

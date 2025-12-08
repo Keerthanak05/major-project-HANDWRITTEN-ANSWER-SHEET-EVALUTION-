@@ -6,6 +6,7 @@ import { LearningPath } from '@/components/student/learning-path';
 import { gradedAssignments, learningPath, studentProfile } from '@/lib/data';
 import { ArrowRight } from 'lucide-react';
 import { StudentChatbot } from '@/components/student/student-chatbot';
+import Link from 'next/link';
 
 export default function StudentDashboardPage() {
   return (
@@ -62,9 +63,11 @@ export default function StudentDashboardPage() {
                     </TableCell>
                     <TableCell>{assignment.date}</TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">
-                        View Details <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
+                        <Button variant="ghost" size="sm" asChild>
+                            <Link href={`/student/grades/${assignment.id}`}>
+                                View Details <ArrowRight className="ml-2 h-4 w-4" />
+                            </Link>
+                        </Button>
                     </TableCell>
                   </TableRow>
                 ))}

@@ -5,6 +5,7 @@ import { gradedAssignments, teacherProfile } from '@/lib/data';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -18,8 +19,22 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { GradedAssignment } from '@/lib/data';
 
 export default function TeacherDashboardPage() {
+  // Use state to make the component dynamic
+  const [assignments, setAssignments] = useState<GradedAssignment[]>([]);
+
+  // useEffect to sync with the (potentially updated) global data source
+  useEffect(() => {
+    setAssignments(gradedAssignments);
+  }, []);
+
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -43,6 +58,7 @@ export default function TeacherDashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="font-headline">Grading History</CardTitle>
+              <CardDescription>A log of all recently graded assignments.</CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
@@ -52,10 +68,11 @@ export default function TeacherDashboardPage() {
                     <TableHead>Assignment</TableHead>
                     <TableHead>Grade</TableHead>
                     <TableHead>Date</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {gradedAssignments.map((assignment) => (
+                  {assignments.map((assignment) => (
                     <TableRow key={assignment.id}>
                       <TableCell>{assignment.studentName}</TableCell>
                       <TableCell className="font-medium">
@@ -75,6 +92,13 @@ export default function TeacherDashboardPage() {
                         </Badge>
                       </TableCell>
                       <TableCell>{assignment.date}</TableCell>
+                       <TableCell className="text-right">
+                         <Button variant="ghost" size="sm" asChild>
+                            <Link href={`/teacher/grades/${assignment.id}`}>
+                                View Details <ArrowRight className="ml-2 h-4 w-4" />
+                            </Link>
+                         </Button>
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
