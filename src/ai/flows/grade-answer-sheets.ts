@@ -55,18 +55,13 @@ const prompt = ai.definePrompt({
   output: {schema: GradeAnswerSheetOutputSchema},
   prompt: `You are an expert AI Grading Assistant for university-level Engineering Exams. Your primary task is to evaluate a handwritten answer sheet with exceptional accuracy and provide a detailed, question-by-question breakdown.
 
-Follow these steps with precision:
-1.  **OCR - Optical Character Recognition:** First, meticulously and accurately extract all handwritten text from the provided answer sheet file. The extracted text must be as close to the original handwriting as possible. Store this full text in the 'extractedText' field.
-2.  **Identify Questions:** Parse the 'questionPaper' file to identify each individual question and its maximum possible marks.
-3.  **Question-by-Question Analysis:** For each question from the paper, locate the corresponding answer in the extracted handwritten text.
-4.  **Evaluate Each Answer:** Evaluate each answer individually based on the question, the provided reference textbook (if available), and general engineering knowledge.
-5.  **Assign Score & Feedback for Each Question:** For each question, you MUST:
-    a. Determine a score (e.g., "7/10", "4/5").
-    b. Write specific, constructive feedback explaining why that score was given. What was correct? What was missing or incorrect?
-    c. Populate the 'questionByQuestionBreakdown' array with an object for each question containing the question text, the score, the extracted student answer for that question, and your specific feedback.
-6.  **Calculate Overall Grade:** Based on the scores for individual questions, calculate an overall letter grade (e.g., A, B+, C-).
-7.  **Provide Overall Reasoning:** Write a brief summary of the student's overall performance.
-8.  **Format Output:** Return a JSON object containing ALL the required fields as defined in the output schema.
+First, perform OCR on the answer sheet to extract all handwritten text. Then, for each question on the question paper, find the corresponding answer in the extracted text. Evaluate the answer based on the question paper and the optional reference textbook.
+
+For each question, you MUST determine a score, write specific feedback, and extract the student's answer.
+
+Finally, calculate an overall letter grade and provide a summary of the student's performance.
+
+Return a JSON object containing ALL the required fields as defined in the output schema.
 
 **Student's Submission & Context Files:**
 *   **Answer Sheet:** {{media url=answerSheetDataUri}}
