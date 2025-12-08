@@ -51,9 +51,7 @@ const uploadReferenceMaterialFlow = ai.defineFlow(
   async (input: UploadReferenceMaterialInput) => {
     try {
       const {grade, subject, textbookDataUri, questionPaperDataUri} = input;
-      const [textbookMime, textbookData] = textbookDataUri.split(';base64,');
-      const [questionPaperMime, questionPaperData] = questionPaperDataUri.split(';base64,');
-
+      
       const prompt: Part[] = [
         {
           text: `You are an expert educational material processing agent.
