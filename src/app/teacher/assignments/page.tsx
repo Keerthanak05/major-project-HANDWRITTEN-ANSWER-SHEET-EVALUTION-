@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -9,8 +13,38 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
 
-const assignments = [
+type Assignment = {
+  id: string;
+  title: string;
+  subject: string;
+  class: string;
+  submissions: number;
+  dueDate: string;
+};
+
+const initialAssignments: Assignment[] = [
   { id: '1', title: 'Algebra Mid-term', subject: 'Mathematics', class: 'Grade 8', submissions: 28, dueDate: '2023-10-15' },
   { id: '2', title: 'Cell Biology Quiz', subject: 'Biology', class: 'Grade 9', submissions: 32, dueDate: '2023-10-12' },
   { id: '3', title: 'World War II Essay', subject: 'History', class: 'Grade 10', submissions: 25, dueDate: '2023-10-10' },
@@ -19,6 +53,55 @@ const assignments = [
 ];
 
 export default function AssignmentsPage() {
+  const { toast } = useToast();
+  const [assignments, setAssignments] = useState<Assignment[]>(initialAssignments);
+  const [editingAssignment, setEditingAssignment] = useState<Assignment | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [assignmentToDelete, setAssignmentToDelete] = useState<Assignment | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+
+  const handleOpenEditDialog = (assignment: Assignment) => {
+    setEditingAssignment(assignment);
+    setIsEditDialogOpen(true);
+  };
+
+  const handleSaveEdit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editingAssignment) return;
+
+    const formData = new FormData(e.currentTarget);
+    const updatedAssignment = {
+      ...editingAssignment,
+      title: formData.get('title') as string,
+      subject: formData.get('subject') as string,
+      class: formData.get('class') as string,
+      dueDate: formData.get('dueDate') as string,
+    };
+
+    setAssignments(
+      assignments.map((a) => (a.id === updatedAssignment.id ? updatedAssignment : a))
+    );
+    toast({ title: 'Assignment Updated', description: 'The assignment details have been saved.' });
+    setIsEditDialogOpen(false);
+  };
+
+  const handleOpenDeleteDialog = (assignment: Assignment) => {
+    setAssignmentToDelete(assignment);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleDelete = () => {
+    if (!assignmentToDelete) return;
+    setAssignments(assignments.filter((a) => a.id !== assignmentToDelete.id));
+    toast({ title: 'Assignment Deleted', description: `${assignmentToDelete.title} has been removed.`, variant: 'destructive' });
+    setIsDeleteDialogOpen(false);
+  };
+
+  const handleViewSubmissions = (assignment: Assignment) => {
+    // In a real application, this would navigate to a submissions page.
+    alert(`Navigating to view submissions for "${assignment.title}"...`);
+  };
+
   return (
     <div className="space-y-8">
        <div>
@@ -61,9 +144,9 @@ export default function AssignmentsPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View Submissions</DropdownMenuItem>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleViewSubmissions(assignment)}>View Submissions</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleOpenEditDialog(assignment)}>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive" onClick={() => handleOpenDeleteDialog(assignment)}>Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -73,6 +156,56 @@ export default function AssignmentsPage() {
           </Table>
         </CardContent>
       </Card>
+      
+      {/* Edit Dialog */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Assignment</DialogTitle>
+            <DialogDescription>Update the details for this assignment.</DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSaveEdit}>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="title" className="text-right">Title</Label>
+                <Input id="title" name="title" defaultValue={editingAssignment?.title} className="col-span-3" required />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="subject" className="text-right">Subject</Label>
+                <Input id="subject" name="subject" defaultValue={editingAssignment?.subject} className="col-span-3" required />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="class" className="text-right">Class</Label>
+                <Input id="class" name="class" defaultValue={editingAssignment?.class} className="col-span-3" required />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="dueDate" className="text-right">Due Date</Label>
+                <Input id="dueDate" name="dueDate" type="date" defaultValue={editingAssignment?.dueDate} className="col-span-3" required />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button type="button" variant="ghost" onClick={() => setIsEditDialogOpen(false)}>Cancel</Button>
+              <Button type="submit">Save Changes</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the assignment titled "{assignmentToDelete?.title}".
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
