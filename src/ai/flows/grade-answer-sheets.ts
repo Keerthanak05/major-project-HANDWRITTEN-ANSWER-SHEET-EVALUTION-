@@ -43,7 +43,7 @@ const GradeAnswerSheetOutputSchema = z.object({
   extractedText: z.string().describe('The full handwritten text extracted from the answer sheet image via OCR.'),
   questionByQuestionBreakdown: z.array(QuestionEvaluationSchema).describe("An array containing a detailed breakdown of each question's evaluation."),
 });
-export type GradeAnswerSheetOutput = z_infer<typeof GradeAnswerSheetOutputSchema>;
+export type GradeAnswerSheetOutput = z.infer<typeof GradeAnswerSheetOutputSchema>;
 
 export async function gradeAnswerSheet(input: GradeAnswerSheetInput): Promise<GradeAnswerSheetOutput> {
   return gradeAnswerSheetFlow(input);
