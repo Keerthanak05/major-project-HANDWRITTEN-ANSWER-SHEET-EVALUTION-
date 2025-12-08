@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState, useEffect } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -32,8 +32,10 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Users, User, ClipboardCheck, MoreHorizontal, UserPlus } from 'lucide-react';
-import { adminStats as initialAdminStats, users as initialUsers, User as UserType } from '@/lib/data';
+import { Users, User, ClipboardCheck, MoreHorizontal, UserPlus, BookCopy } from 'lucide-react';
+import { adminStats as initialAdminStats, users as initialUsers, User as UserType, gradedAssignments as allGradedAssignments } from '@/lib/data';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const [users, setUsers] = useState<UserType[]>(initialUsers);
@@ -42,6 +44,17 @@ export default function AdminDashboardPage() {
   const [editingUser, setEditingUser] = useState<UserType | null>(null);
   const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState<UserType | null>(null);
+
+  useEffect(() => {
+    // In a real app, this data would be fetched.
+    // For now, this ensures the stats are in sync with the initial data.
+    setAdminStats({
+      totalUsers: initialUsers.length,
+      teachers: initialUsers.filter(u => u.role === 'Teacher').length,
+      students: initialUsers.filter(u => u.role === 'Student').length,
+      assessmentsGraded: allGradedAssignments.length,
+    });
+  }, []);
 
   const stats = [
     { label: 'Total Users', value: adminStats.totalUsers, icon: Users },
@@ -132,63 +145,110 @@ export default function AdminDashboardPage() {
         ))}
       </div>
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-            <div>
-                <CardTitle className="font-headline">User Management</CardTitle>
-            </div>
-            <Button onClick={() => handleOpenDialog()}>
-                <UserPlus className="mr-2 h-4 w-4" /> Add User
-            </Button>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {users.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell className="font-medium">{user.name}</TableCell>
-                  <TableCell>{user.email}</TableCell>
-                  <TableCell>
-                    <Badge variant={user.role === 'Teacher' ? 'secondary' : 'outline'} className="capitalize">
-                      {user.role}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={user.status === 'Active' ? 'default' : 'destructive'} className={user.status === 'Active' ? 'bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400' : 'bg-red-500/20 text-red-700 dark:bg-red-500/10 dark:text-red-400'}>
-                      {user.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => handleOpenDialog(user)}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => confirmDeleteUser(user)} className="text-destructive">Delete</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <Card className="xl:col-span-2">
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle className="font-headline">User Management</CardTitle>
+                    <CardDescription>Add, edit, or remove system users.</CardDescription>
+                </div>
+                <Button onClick={() => handleOpenDialog()}>
+                    <UserPlus className="mr-2 h-4 w-4" /> Add User
+                </Button>
+            </CardHeader>
+            <CardContent>
+            <Table>
+                <TableHeader>
+                <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead className="hidden sm:table-cell">Email</TableHead>
+                    <TableHead>Role</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>
+                    <span className="sr-only">Actions</span>
+                    </TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+                </TableHeader>
+                <TableBody>
+                {users.map((user) => (
+                    <TableRow key={user.id}>
+                    <TableCell className="font-medium">{user.name}</TableCell>
+                    <TableCell className="hidden sm:table-cell">{user.email}</TableCell>
+                    <TableCell>
+                        <Badge variant={user.role === 'Teacher' ? 'secondary' : 'outline'} className="capitalize">
+                        {user.role}
+                        </Badge>
+                    </TableCell>
+                    <TableCell>
+                        <Badge variant={user.status === 'Active' ? 'default' : 'destructive'} className={user.status === 'Active' ? 'bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400' : 'bg-red-500/20 text-red-700 dark:bg-red-500/10 dark:text-red-400'}>
+                        {user.status}
+                        </Badge>
+                    </TableCell>
+                    <TableCell>
+                        <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => handleOpenDialog(user)}>Edit</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => confirmDeleteUser(user)} className="text-destructive">Delete</DropdownMenuItem>
+                        </DropdownMenuContent>
+                        </DropdownMenu>
+                    </TableCell>
+                    </TableRow>
+                ))}
+                </TableBody>
+            </Table>
+            </CardContent>
+        </Card>
+
+        <Card className="xl:col-span-1">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-headline">
+              <BookCopy />
+              Grading History
+            </CardTitle>
+            <CardDescription>A log of all recently graded assignments across the system.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Student</TableHead>
+                    <TableHead>Assignment</TableHead>
+                    <TableHead className="text-right">Grade</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {allGradedAssignments.slice(0, 5).map((assignment) => (
+                    <TableRow key={assignment.id}>
+                      <TableCell>{assignment.studentName}</TableCell>
+                      <TableCell className="font-medium">
+                        {assignment.assignmentName}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Badge
+                          className={
+                            assignment.grade.startsWith('A')
+                              ? 'bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400'
+                              : assignment.grade.startsWith('B')
+                              ? 'bg-yellow-500/20 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-400'
+                              : 'bg-red-500/20 text-red-700 dark:bg-red-500/10 dark:text-red-400'
+                          }
+                        >
+                          {assignment.grade}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+          </CardContent>
+        </Card>
+      </div>
       
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-[425px]">
@@ -260,3 +320,5 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+
+    
