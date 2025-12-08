@@ -1,10 +1,10 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { studentBadges, gradedAssignments, studentProfile } from '@/lib/data';
-import { Award, BrainCircuit, Puzzle, Sparkles, Target, Trophy, TrendingUp, Rocket } from 'lucide-react';
+import { Award, Puzzle, Sparkles, Target, Trophy, TrendingUp, Rocket } from 'lucide-react';
 import { PerformanceChart } from '@/components/student/performance-chart';
+import { TopicQuiz } from '@/components/student/topic-quiz';
 
 const iconMap: { [key: string]: React.ElementType } = {
     Target,
@@ -38,14 +38,11 @@ export default function AnalyticsPage() {
         
         <Card>
             <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Puzzle /> Quizzes & Puzzles</CardTitle>
-            <CardDescription>Challenge yourself and solidify your knowledge.</CardDescription>
+                <CardTitle className="flex items-center gap-2"><Puzzle /> Quizzes & Puzzles</CardTitle>
+                <CardDescription>Challenge yourself and solidify your knowledge.</CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center text-center p-8">
-                <BrainCircuit className="h-16 w-16 text-primary mb-4" />
-                <h3 className="text-lg font-semibold">Ready for a challenge?</h3>
-                <p className="text-muted-foreground text-sm mb-6">Test your understanding of recent topics with a quick quiz.</p>
-                <Button>Start Topic Quiz</Button>
+            <CardContent>
+                <TopicQuiz />
             </CardContent>
         </Card>
       </div>
