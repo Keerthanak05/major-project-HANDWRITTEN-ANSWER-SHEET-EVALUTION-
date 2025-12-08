@@ -34,6 +34,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
+import { gradedAssignments } from '@/lib/data';
 
 type Assignment = {
   id: string;
@@ -45,15 +47,17 @@ type Assignment = {
 };
 
 const initialAssignments: Assignment[] = [
-  { id: '1', title: 'Algebra Mid-term', subject: 'Mathematics', class: 'Grade 8', submissions: 28, dueDate: '2023-10-15' },
-  { id: '2', title: 'Cell Biology Quiz', subject: 'Biology', class: 'Grade 9', submissions: 32, dueDate: '2023-10-12' },
-  { id: '3', title: 'World War II Essay', subject: 'History', class: 'Grade 10', submissions: 25, dueDate: '2023-10-10' },
-  { id: '4', title: 'Lab Report 3', subject: 'Chemistry', class: 'Grade 11', submissions: 22, dueDate: '2023-10-09' },
-  { id: '5', title: 'Literary Analysis', subject: 'English', class: 'Grade 10', submissions: 26, dueDate: '2023-10-05' },
+  { id: '1', title: 'Thermodynamics Mid-term', subject: 'Mechanical Eng.', class: 'Year 2', submissions: gradedAssignments.filter(s => s.assignmentName === 'Thermodynamics Mid-term').length, dueDate: '2023-10-15' },
+  { id: '2', title: 'Circuit Analysis Quiz', subject: 'Electrical Eng.', class: 'Year 2', submissions: gradedAssignments.filter(s => s.assignmentName === 'Circuit Analysis Quiz').length, dueDate: '2023-10-12' },
+  { id: '3', title: 'Concrete Mix Design', subject: 'Civil Eng.', class: 'Year 3', submissions: gradedAssignments.filter(s => s.assignmentName === 'Concrete Mix Design').length, dueDate: '2023-10-10' },
+  { id: '4', title: 'Lab Report 3', subject: 'Fluid Mechanics', class: 'Year 2', submissions: gradedAssignments.filter(s => s.assignmentName === 'Lab Report 3').length, dueDate: '2023-10-09' },
+  { id: '5', title: 'Data Structures Assignment', subject: 'Computer Science', class: 'Year 2', submissions: gradedAssignments.filter(s => s.assignmentName === 'Data Structures Assignment').length, dueDate: '2023-10-05' },
+  { id: '6', title: 'Quantum Physics Intro', subject: 'Physics', class: 'Year 1', submissions: gradedAssignments.filter(s => s.assignmentName === 'Quantum Physics Intro').length, dueDate: '2023-10-02' },
 ];
 
 export default function AssignmentsPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [assignments, setAssignments] = useState<Assignment[]>(initialAssignments);
   const [editingAssignment, setEditingAssignment] = useState<Assignment | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -98,8 +102,7 @@ export default function AssignmentsPage() {
   };
 
   const handleViewSubmissions = (assignment: Assignment) => {
-    // In a real application, this would navigate to a submissions page.
-    alert(`Navigating to view submissions for "${assignment.title}"...`);
+    router.push(`/teacher/assignments/${assignment.id}`);
   };
 
   return (
