@@ -85,7 +85,7 @@ export default function GradeDetailsPage() {
                                         </div>
                                         <div>
                                             <h4 className="font-semibold mb-2">AI Feedback:</h4>
-                                            <div className="rounded-md border bg-yellow-100/50 dark:bg-yellow-900/20 p-3 text-sm text-yellow-900 dark:text-yellow-200">
+                                            <div className="rounded-md border bg-background/50 p-3 text-sm">
                                                 {item.feedback}
                                             </div>
                                         </div>
