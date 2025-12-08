@@ -47,7 +47,7 @@ export const users: User[] = [
     { id: '4', name: 'Simrah', email: 'simrah@student.edu', role: 'Student', status: 'Active' },
     { id: '5', name: 'Keerthana', email: 'keerthana@student.edu', role: 'Student', status: 'Active' },
     { id: '6', name: 'Chaya', email: 'chaya@student.edu', role: 'Student', status: 'Inactive' },
-    { id: '7', name: 'keerthana', email: 'kirthipk5@gmail.com', role: 'Admin', status: 'Active' },
+    { id: '7', name: 'Keerthana', email: 'kirthipk5@gmail.com', role: 'Admin', status: 'Active' },
     { id: '8', name: 'Sam Wilson', email: 's.wilson@student.edu', role: 'Student', status: 'Active' },
 ];
 
