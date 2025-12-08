@@ -12,7 +12,7 @@ import {
 import { Logo } from '@/components/shared/logo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Users, BookUser, GraduationCap, Settings, User } from 'lucide-react';
+import { LayoutGrid, Users, BookUser, GraduationCap, Settings, User, Puzzle } from 'lucide-react';
 
 type NavLink = {
   href: string;
@@ -34,6 +34,7 @@ const navLinks: Record<'admin' | 'teacher' | 'student', NavLink[]> = {
   student: [
     { href: '/student/dashboard', label: 'Dashboard', icon: LayoutGrid },
     { href: '/student/grades', label: 'My Grades', icon: GraduationCap },
+    { href: '/student/analytics', label: 'Learning Hub', icon: Puzzle },
     { href: '/student/profile', label: 'Profile', icon: User },
     { href: '/student/settings', label: 'Settings', icon: Settings },
   ],

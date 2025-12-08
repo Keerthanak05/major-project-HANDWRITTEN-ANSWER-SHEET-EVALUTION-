@@ -63,6 +63,7 @@ export const gradedAssignments: GradedAssignment[] = [
     { id: 'ga3', studentName: 'Chen Wei', assignmentName: 'Concrete Mix Design', subject: 'Civil Eng.', date: '2023-10-10', grade: 'A', feedback: 'Very well-researched and calculated mix proportions.' },
     { id: 'ga4', studentName: 'Vinutha Naik', assignmentName: 'Lab Report 3', subject: 'Fluid Mechanics', date: '2023-10-09', grade: 'C+', feedback: 'Bernoulli equation applications need more clarity.' },
     { id: 'ga5', studentName: 'Fatima Al-Fassi', assignmentName: 'Data Structures Assignment', subject: 'Computer Science', date: '2023-10-05', grade: 'B', feedback: 'Strong algorithm implementation, but needs better complexity analysis.' },
+    { id: 'ga6', studentName: 'Vinutha Naik', assignmentName: 'Quantum Physics Intro', subject: 'Physics', date: '2023-10-02', grade: 'A', feedback: 'Great job.' },
 ];
 
 export const learningPath: LearningPathItem[] = [
@@ -109,4 +110,13 @@ export const referenceMaterials: ReferenceMaterial[] = [
         textbookContent: 'Fundamentals of Fluid Mechanics textbook content.',
         questionPaperContent: 'Fluid Mechanics Quiz 2 paper.'
     },
+];
+
+export const studentBadges = [
+    { name: 'Perfect Score', description: 'Achieved a 100% score on an assignment.', icon: 'Target' },
+    { name: 'Top Performer', description: 'Ranked in the top 10% of the class.', icon: 'Award' },
+    { name: 'Consistent Learner', description: 'Completed 5 assignments in a row.', icon: 'TrendingUp' },
+    { name: 'Quick Finisher', description: 'Submitted an assignment 2 days early.', icon: 'Rocket' },
+    { name: 'Subject Pro', description: 'Achieved A grade in 3 consecutive assignments.', icon: 'Trophy' },
+    { name: 'First Submission', description: 'You submitted your first assignment!', icon: 'Sparkle' },
 ];
