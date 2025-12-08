@@ -78,7 +78,7 @@ export default function GradeDetailsPage() {
                                     </AccordionTrigger>
                                     <AccordionContent className="space-y-4">
                                         <div>
-                                            <h4 className="font-semibold mb-2">Your Answer:</h4>
+                                            <h4 className="font-semibold mb-2">Student's Answer:</h4>
                                             <div className="rounded-md border bg-background/50 p-3 text-sm">
                                                 {item.extractedAnswer}
                                             </div>
