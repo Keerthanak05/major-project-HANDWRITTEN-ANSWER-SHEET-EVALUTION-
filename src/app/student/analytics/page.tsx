@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { studentBadges, gradedAssignments, studentProfile } from '@/lib/data';
-import { Award, Puzzle, Sparkles, Target, Trophy, TrendingUp, Rocket, BrainCircuit, CalendarCheck, MessageSquareQuestion } from 'lucide-react';
+import { Award, Puzzle, Sparkles, Target, Trophy, TrendingUp, Rocket, BrainCircuit, CalendarCheck, HelpCircle } from 'lucide-react';
 import { PerformanceChart } from '@/components/student/performance-chart';
 import { TopicQuiz } from '@/components/student/topic-quiz';
 
@@ -15,7 +15,7 @@ const iconMap: { [key: string]: React.ElementType } = {
     Sparkles,
     BrainCircuit,
     CalendarCheck,
-    MessageSquareQuestion,
+    HelpCircle,
 };
 
 export default function AnalyticsPage() {
@@ -28,8 +28,8 @@ export default function AnalyticsPage() {
         <p className="text-muted-foreground">Your personal space for insights, challenges, and growth.</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8">
-        <Card>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <Card className="lg:col-span-3">
             <CardHeader>
             <CardTitle>Performance Insights</CardTitle>
             <CardDescription>Your grade distribution across all assignments.</CardDescription>
@@ -39,7 +39,7 @@ export default function AnalyticsPage() {
             </CardContent>
         </Card>
         
-        <Card>
+        <Card className="lg:col-span-3">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2"><Puzzle /> Quizzes & Puzzles</CardTitle>
                 <CardDescription>Challenge yourself and solidify your knowledge.</CardDescription>

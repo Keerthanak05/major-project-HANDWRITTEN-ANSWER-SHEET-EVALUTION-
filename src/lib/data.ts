@@ -121,5 +121,5 @@ export const studentBadges = [
     { name: 'First Submission', description: 'You submitted your first assignment!', icon: 'Sparkles' },
     { name: 'Quiz Master', description: 'Scored over 80% on a topic quiz.', icon: 'BrainCircuit' },
     { name: 'Weekend Warrior', description: 'Completed an assignment over the weekend.', icon: 'CalendarCheck' },
-    { name: 'Curious Mind', description: 'Asked 10+ questions to the AI Study Buddy.', icon: 'MessageSquareQuestion' },
+    { name: 'Curious Mind', description: 'Asked 10+ questions to the AI Study Buddy.', icon: 'HelpCircle' },
 ];
