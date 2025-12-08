@@ -45,7 +45,6 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
 
   const [assignmentName, setAssignmentName] = useState('');
   const [studentId, setStudentId] = useState('');
-  const [grade, setGrade] = useState('');
   const [subject, setSubject] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<GradeAnswerSheetOutput | null>(null);
@@ -97,7 +96,6 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
         answerSheetDataUri,
         questionPaperDataUri,
         referenceTextbookDataUri: referenceTextbookDataUri || undefined,
-        grade,
       });
 
       setResult(aiResult);
@@ -116,10 +114,16 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   const handleSaveResult = () => {
     if (!result || !assignmentName || !subject) return;
 
-    // Since student is removed, we'll assign it to a default student for now.
-    // In a real app, you might have a different way to handle this.
-    const student = users.find(u => u.role === 'Student');
-    if (!student) return;
+    const student = users.find(u => u.id === studentId);
+    if (!student) {
+        toast({
+            title: 'Student not selected',
+            description: 'Please select a student to save the result.',
+            variant: 'destructive',
+        });
+        return;
+    }
+
 
     addGradedAssignment({
       id: `ga-${Date.now()}`,
@@ -228,13 +232,17 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
                       onChange={(e) => setSubject(e.target.value)} 
                   />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                 
-                  <Input 
-                      placeholder="Grade or Year (e.g., Year 2)" 
-                      value={grade} 
-                      onChange={(e) => setGrade(e.target.value)} 
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
+                 <Select onValueChange={setStudentId} value={studentId}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select Student" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {students.map(student => (
+                            <SelectItem key={student.id} value={student.id}>{student.name}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
               </div>
               <FileUploadArea
                 id="question-paper-upload"
