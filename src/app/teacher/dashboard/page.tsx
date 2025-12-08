@@ -1,17 +1,33 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GradeSheetForm } from '@/components/teacher/grade-sheet-form';
 import { UploadMaterialForm } from '@/components/teacher/upload-material-form';
-import { gradedAssignments, teacherProfile, referenceMaterials } from '@/lib/data';
+import { gradedAssignments, teacherProfile } from '@/lib/data';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function TeacherDashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="font-headline text-3xl font-bold">Welcome, {teacherProfile.name}!</h1>
-        <p className="text-muted-foreground">Ready to streamline your grading process?</p>
+        <h1 className="font-headline text-3xl font-bold">
+          Welcome, {teacherProfile.name}!
+        </h1>
+        <p className="text-muted-foreground">
+          Ready to streamline your grading process?
+        </p>
       </div>
 
       <Tabs defaultValue="grade">
@@ -21,7 +37,7 @@ export default function TeacherDashboardPage() {
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         <TabsContent value="grade">
-          <GradeSheetForm referenceMaterials={referenceMaterials} />
+          <GradeSheetForm />
         </TabsContent>
         <TabsContent value="upload">
           <UploadMaterialForm />
@@ -45,7 +61,9 @@ export default function TeacherDashboardPage() {
                   {gradedAssignments.map((assignment) => (
                     <TableRow key={assignment.id}>
                       <TableCell>{assignment.studentName}</TableCell>
-                      <TableCell className="font-medium">{assignment.assignmentName}</TableCell>
+                      <TableCell className="font-medium">
+                        {assignment.assignmentName}
+                      </TableCell>
                       <TableCell>
                         <Badge
                           className={
