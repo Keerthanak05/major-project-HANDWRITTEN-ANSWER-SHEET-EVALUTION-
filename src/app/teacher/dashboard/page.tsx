@@ -1,5 +1,6 @@
+'use client';
+
 import { GradeSheetForm } from '@/components/teacher/grade-sheet-form';
-import { UploadMaterialForm } from '@/components/teacher/upload-material-form';
 import { gradedAssignments, teacherProfile } from '@/lib/data';
 import {
   Card,
@@ -31,16 +32,12 @@ export default function TeacherDashboardPage() {
       </div>
 
       <Tabs defaultValue="grade">
-        <TabsList className="grid w-full grid-cols-3 md:w-[400px]">
+        <TabsList className="grid w-full grid-cols-2 md:w-[400px]">
           <TabsTrigger value="grade">Grade Sheet</TabsTrigger>
-          <TabsTrigger value="upload">Upload Material</TabsTrigger>
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         <TabsContent value="grade">
           <GradeSheetForm />
-        </TabsContent>
-        <TabsContent value="upload">
-          <UploadMaterialForm />
         </TabsContent>
         <TabsContent value="history">
           <Card>
