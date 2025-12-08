@@ -119,4 +119,7 @@ export const studentBadges = [
     { name: 'Quick Finisher', description: 'Submitted an assignment 2 days early.', icon: 'Rocket' },
     { name: 'Subject Pro', description: 'Achieved A grade in 3 consecutive assignments.', icon: 'Trophy' },
     { name: 'First Submission', description: 'You submitted your first assignment!', icon: 'Sparkles' },
+    { name: 'Quiz Master', description: 'Scored over 80% on a topic quiz.', icon: 'BrainCircuit' },
+    { name: 'Weekend Warrior', description: 'Completed an assignment over the weekend.', icon: 'CalendarCheck' },
+    { name: 'Curious Mind', description: 'Asked 10+ questions to the AI Study Buddy.', icon: 'MessageSquareQuestion' },
 ];

@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { studentBadges, gradedAssignments, studentProfile } from '@/lib/data';
-import { Award, Puzzle, Sparkles, Target, Trophy, TrendingUp, Rocket } from 'lucide-react';
+import { Award, Puzzle, Sparkles, Target, Trophy, TrendingUp, Rocket, BrainCircuit, CalendarCheck, MessageSquareQuestion } from 'lucide-react';
 import { PerformanceChart } from '@/components/student/performance-chart';
 import { TopicQuiz } from '@/components/student/topic-quiz';
 
@@ -13,6 +13,9 @@ const iconMap: { [key: string]: React.ElementType } = {
     Rocket,
     Trophy,
     Sparkles,
+    BrainCircuit,
+    CalendarCheck,
+    MessageSquareQuestion,
 };
 
 export default function AnalyticsPage() {
