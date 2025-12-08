@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { studentBadges, gradedAssignments, studentProfile } from '@/lib/data';
@@ -10,7 +12,7 @@ const iconMap: { [key: string]: React.ElementType } = {
     TrendingUp,
     Rocket,
     Trophy,
-    Sparkle,
+    Sparkles,
 };
 
 export default function AnalyticsPage() {

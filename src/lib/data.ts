@@ -118,5 +118,5 @@ export const studentBadges = [
     { name: 'Consistent Learner', description: 'Completed 5 assignments in a row.', icon: 'TrendingUp' },
     { name: 'Quick Finisher', description: 'Submitted an assignment 2 days early.', icon: 'Rocket' },
     { name: 'Subject Pro', description: 'Achieved A grade in 3 consecutive assignments.', icon: 'Trophy' },
-    { name: 'First Submission', description: 'You submitted your first assignment!', icon: 'Sparkle' },
+    { name: 'First Submission', description: 'You submitted your first assignment!', icon: 'Sparkles' },
 ];
