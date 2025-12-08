@@ -1,3 +1,4 @@
+
 import type { GradeAnswerSheetOutput } from "@/ai/flows/grade-answer-sheets";
 
 export type User = {
@@ -40,24 +41,24 @@ export const adminStats = {
 };
 
 export const users: User[] = [
-    { id: '1', name: 'Abinas V', email: 'e.reed@university.edu', role: 'Teacher', status: 'Active' },
-    { id: '2', name: 'Vinutha Naik', email: 'v.naik@student.edu', role: 'Student', status: 'Active' },
-    { id: '3', name: 'Maria Garcia', email: 'm.garcia@student.edu', role: 'Student', status: 'Active' },
-    { id: '4', name: 'Mr. Alan Turing', email: 'a.turing@university.edu', role: 'Teacher', status: 'Active' },
-    { id: '5', name: 'Chen Wei', email: 'c.wei@student.edu', role: 'Student', status: 'Inactive' },
-    { id: '6', name: 'Fatima Al-Fassi', email: 'f.alfassi@student.edu', role: 'Student', status: 'Active' },
+    { id: '1', name: 'Abinas V', email: 'abinas.v@university.edu', role: 'Teacher', status: 'Active' },
+    { id: '2', name: 'Safmina', email: 'safmina.s@university.edu', role: 'Teacher', status: 'Active' },
+    { id: '3', name: 'Vinutha Naik', email: 'vinutha.naik@student.edu', role: 'Student', status: 'Active' },
+    { id: '4', name: 'Simrah', email: 'simrah@student.edu', role: 'Student', status: 'Active' },
+    { id: '5', name: 'Keerthana', email: 'keerthana@student.edu', role: 'Student', status: 'Active' },
+    { id: '6', name: 'Chaya', email: 'chaya@student.edu', role: 'Student', status: 'Inactive' },
     { id: '7', name: 'Admin User', email: 'admin@example.com', role: 'Admin', status: 'Active' },
     { id: '8', name: 'Sam Wilson', email: 's.wilson@student.edu', role: 'Student', status: 'Active' },
 ];
 
 export const studentProfile = {
     name: 'Vinutha Naik',
-    email: 'v.naik@student.edu'
+    email: 'vinutha.naik@student.edu'
 };
 
 export const teacherProfile = {
     name: 'Abinas V',
-    email: 'e.reed@university.edu'
+    email: 'abinas.v@university.edu'
 };
 
 export let gradedAssignments: GradedAssignment[] = [
@@ -82,7 +83,7 @@ export let gradedAssignments: GradedAssignment[] = [
     },
     { 
         id: 'ga2', 
-        studentName: 'Maria Garcia', 
+        studentName: 'Simrah', 
         assignmentName: 'Circuit Analysis Quiz', 
         subject: 'Electrical Eng.', 
         date: '2023-10-12', 
@@ -90,7 +91,7 @@ export let gradedAssignments: GradedAssignment[] = [
         feedback: 'Good understanding of Thevenin\'s theorem and nodal analysis. The section on mesh analysis could be stronger.',
         fullReport: {
             overallGrade: 'B+',
-            overallReasoning: 'Maria shows a solid understanding of core circuit analysis techniques like Thevenin\'s theorem. Her application of nodal analysis was also strong. The primary area for improvement is in mesh analysis, where the setup of loop equations was inconsistent.',
+            overallReasoning: 'The student shows a solid understanding of core circuit analysis techniques like Thevenin\'s theorem. Her application of nodal analysis was also strong. The primary area for improvement is in mesh analysis, where the setup of loop equations was inconsistent.',
             extractedText: 'For Q1, using Thevenin theorem, Vth is 5V and Rth is 2 Ohms. For Q2, the node voltages are V1=3V, V2=8V.',
             questionByQuestionBreakdown: [
                 { question: 'Find the Thevenin equivalent circuit.', score: '9/10', extractedAnswer: 'Vth is 5V and Rth is 2 Ohms.', feedback: 'Excellent. The values are correct and the method was shown clearly.'},
@@ -101,7 +102,7 @@ export let gradedAssignments: GradedAssignment[] = [
     },
     { 
         id: 'ga3', 
-        studentName: 'Chen Wei', 
+        studentName: 'Keerthana', 
         assignmentName: 'Concrete Mix Design', 
         subject: 'Civil Eng.', 
         date: '2023-10-10', grade: 'A', 
@@ -137,7 +138,7 @@ export let gradedAssignments: GradedAssignment[] = [
     },
     { 
         id: 'ga5', 
-        studentName: 'Fatima Al-Fassi', 
+        studentName: 'Chaya', 
         assignmentName: 'Data Structures Assignment', 
         subject: 'Computer Science', 
         date: '2023-10-05', 
@@ -145,7 +146,7 @@ export let gradedAssignments: GradedAssignment[] = [
         feedback: 'Strong algorithm implementation, but needs better complexity analysis. The code for the linked list was efficient.',
         fullReport: {
             overallGrade: 'B',
-            overallReasoning: 'Fatima is a strong coder, and her implementation of the required data structures was clean and effective. However, the theoretical part of the assignment, specifically the Big O analysis, was incomplete and lacked rigor.',
+            overallReasoning: 'The student is a strong coder, and her implementation of the required data structures was clean and effective. However, the theoretical part of the assignment, specifically the Big O analysis, was incomplete and lacked rigor.',
             extractedText: 'The linked list implementation includes insert, delete, and search functions. The binary tree is balanced using a simple rotation.',
             questionByQuestionBreakdown: [
                 { question: 'Implement a doubly linked list.', score: '9/10', extractedAnswer: 'The linked list implementation includes insert, delete, and search functions.', feedback: 'Excellent implementation. The code is clean, efficient, and handles edge cases well.'},
@@ -235,5 +236,7 @@ export const studentBadges = [
     { name: 'Weekend Warrior', description: 'Completed an assignment over the weekend.', icon: 'CalendarCheck' },
     { name: 'Curious Mind', description: 'Asked 10+ questions to the AI Study Buddy.', icon: 'HelpCircle' },
 ];
+
+    
 
     
