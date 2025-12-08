@@ -45,9 +45,9 @@ export const users: User[] = [
     { id: '2', name: 'Safmina', email: 'safmina.s@university.edu', role: 'Teacher', status: 'Active' },
     { id: '3', name: 'Vinutha Naik', email: 'vinutha.naik@student.edu', role: 'Student', status: 'Active' },
     { id: '4', name: 'Simrah', email: 'simrah@student.edu', role: 'Student', status: 'Active' },
-    { id: '5', name: 'Keerthana', email: 'kirthipk5@gmail.com', role: 'Student', status: 'Active' },
+    { id: '5', name: 'Keerthana', email: 'keerthana@student.edu', role: 'Student', status: 'Active' },
     { id: '6', name: 'Chaya', email: 'chaya@student.edu', role: 'Student', status: 'Inactive' },
-    { id: '7', name: 'Admin User', email: 'admin@example.com', role: 'Admin', status: 'Active' },
+    { id: '7', name: 'keerthana', email: 'kirthipk5@gmail.com', role: 'Admin', status: 'Active' },
     { id: '8', name: 'Sam Wilson', email: 's.wilson@student.edu', role: 'Student', status: 'Active' },
 ];
 
@@ -236,6 +236,8 @@ export const studentBadges = [
     { name: 'Weekend Warrior', description: 'Completed an assignment over the weekend.', icon: 'CalendarCheck' },
     { name: 'Curious Mind', description: 'Asked 10+ questions to the AI Study Buddy.', icon: 'HelpCircle' },
 ];
+
+    
 
     
 
