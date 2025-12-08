@@ -79,10 +79,10 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   };
 
   const handleSubmit = async () => {
-    if (!answerSheetDataUri || !questionPaperDataUri || !studentId || !assignmentName || !subject) {
+    if (!answerSheetDataUri || !questionPaperDataUri || !assignmentName || !subject) {
       toast({
         title: 'Missing Information',
-        description: 'Please select a student and provide all required assignment details.',
+        description: 'Please provide all required assignment details and files.',
         variant: 'destructive',
       });
       return;
@@ -114,9 +114,11 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
   };
 
   const handleSaveResult = () => {
-    if (!result || !studentId || !assignmentName || !subject) return;
+    if (!result || !assignmentName || !subject) return;
 
-    const student = users.find(u => u.id === studentId);
+    // Since student is removed, we'll assign it to a default student for now.
+    // In a real app, you might have a different way to handle this.
+    const student = users.find(u => u.role === 'Student');
     if (!student) return;
 
     addGradedAssignment({
@@ -214,30 +216,20 @@ export function GradeSheetForm({ onAssignmentGraded }: GradeSheetFormProps) {
         </CardHeader>
         <CardContent className="space-y-8">
           <div className="space-y-4">
-              <h3 className="text-lg font-semibold">1. Enter Grading Context</h3>
                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Select onValueChange={setStudentId} value={studentId}>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Select Student" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {students.map(student => (
-                                <SelectItem key={student.id} value={student.id}>{student.name}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
                     <Input 
                       placeholder="Assignment Name (e.g., Mid-Term Exam)" 
                       value={assignmentName} 
                       onChange={(e) => setAssignmentName(e.target.value)} 
                   />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Input 
+                   <Input 
                       placeholder="Subject (e.g., Data Structures)" 
                       value={subject} 
                       onChange={(e) => setSubject(e.target.value)} 
                   />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                 
                   <Input 
                       placeholder="Grade or Year (e.g., Year 2)" 
                       value={grade} 
