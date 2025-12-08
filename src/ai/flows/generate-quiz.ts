@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const GenerateQuizInputSchema = z.object({
+const GenerateQuizInputSchema = z.object({
   topic: z.string().describe('The topic for the quiz (e.g., "Quantum Computing", "Thermodynamics").'),
   numQuestions: z.number().min(1).max(10).default(5).describe('The number of questions to generate.'),
   studentGrade: z.string().optional().describe('The student\'s current grade or year to tailor difficulty (e.g., "Year 2", "Grade 11").'),
@@ -25,7 +25,7 @@ const QuizQuestionSchema = z.object({
   explanation: z.string().describe('A brief explanation of why the answer is correct.'),
 });
 
-export const GenerateQuizOutputSchema = z.object({
+const GenerateQuizOutputSchema = z.object({
   questions: z.array(QuizQuestionSchema),
 });
 export type GenerateQuizOutput = z.infer<typeof GenerateQuizOutputSchema>;
