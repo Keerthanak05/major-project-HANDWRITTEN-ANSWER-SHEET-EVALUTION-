@@ -12,13 +12,22 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -31,6 +40,8 @@ export default function AdminDashboardPage() {
   const [adminStats, setAdminStats] = useState(initialAdminStats);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<UserType | null>(null);
+  const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false);
+  const [userToDelete, setUserToDelete] = useState<UserType | null>(null);
 
   const stats = [
     { label: 'Total Users', value: adminStats.totalUsers, icon: Users },
@@ -79,8 +90,15 @@ export default function AdminDashboardPage() {
     handleCloseDialog();
   };
 
-  const handleDeleteUser = (userId: string) => {
-    const newUsers = users.filter((u) => u.id !== userId);
+  const confirmDeleteUser = (user: UserType) => {
+    setUserToDelete(user);
+    setDeleteConfirmationOpen(true);
+  };
+
+  const handleDeleteUser = () => {
+    if (!userToDelete) return;
+
+    const newUsers = users.filter((u) => u.id !== userToDelete.id);
     setUsers(newUsers);
      // Update stats
      setAdminStats({
@@ -89,6 +107,8 @@ export default function AdminDashboardPage() {
         teachers: newUsers.filter(u => u.role === 'Teacher').length,
         students: newUsers.filter(u => u.role === 'Student').length,
     });
+    setDeleteConfirmationOpen(false);
+    setUserToDelete(null);
   };
 
   return (
@@ -159,7 +179,7 @@ export default function AdminDashboardPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={() => handleOpenDialog(user)}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDeleteUser(user.id)} className="text-destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => confirmDeleteUser(user)} className="text-destructive">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -221,6 +241,22 @@ export default function AdminDashboardPage() {
           </form>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={deleteConfirmationOpen} onOpenChange={setDeleteConfirmationOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the user account
+              for <span className="font-semibold">{userToDelete?.name}</span> and remove their data from our servers.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteUser} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
