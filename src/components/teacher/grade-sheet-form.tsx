@@ -84,7 +84,7 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
   const selectedMaterial = referenceMaterials.find((m) => m.id === selectedMaterialId);
 
   return (
-    <Card>
+    <Card className="w-full">
       <CardHeader>
         <CardTitle className="font-headline">Automated Evaluation</CardTitle>
         <CardDescription>Upload or capture an answer sheet and let the AI do the grading.</CardDescription>
