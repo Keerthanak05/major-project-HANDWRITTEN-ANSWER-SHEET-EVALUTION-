@@ -74,7 +74,9 @@ Follow these steps with precision:
 **Student's Submission & Context Files:**
 *   **Answer Sheet:** {{media url=answerSheetDataUri}}
 *   **Question Paper:** {{media url=questionPaperDataUri}}
-{{#if referenceTextbookDataUri}}*   **Reference Textbook:** {{media url=referenceTextbookDataUri}}{{/if}}
+{{#if referenceTextbookDataUri}}
+*   **Reference Textbook:** {{media url=referenceTextbookDataUri}}
+{{/if}}
 `,
 });
 
