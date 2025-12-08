@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Textarea } from '@/components/ui/textarea';
-import { Bot, ClipboardPaste, FileText, User } from 'lucide-react';
+import { Bot, ClipboardPaste, FileText, User, Download } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -15,6 +15,66 @@ export default function GradeDetailsPage() {
     const { id } = params;
 
     const assignment = gradedAssignments.find(a => a.id === id && a.studentName === studentProfile.name);
+
+    const handleDownloadReport = () => {
+        if (!assignment?.fullReport) return;
+        const { fullReport, subject, assignmentName } = assignment;
+
+        const reportContent = `
+          <html>
+            <head>
+              <title>Grading Report - ${subject} - ${assignmentName}</title>
+              <style>
+                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; padding: 20px; color: #333; }
+                .container { max-width: 800px; margin: auto; }
+                h1, h2, h3 { color: #111; }
+                .report-header { background-color: #f0f5ff; border: 1px solid #d6e4ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+                .question-item { border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 15px; }
+                .feedback, .answer { padding: 12px; border-radius: 6px; margin-top: 8px; }
+                .answer { background-color: #f9fafb; border: 1px solid #e5e7eb; }
+                .feedback { background-color: #fffbe6; border-left: 4px solid #facc15; }
+                pre { white-space: pre-wrap; word-wrap: break-word; background-color: #f9fafb; padding: 15px; border-radius: 5px; border: 1px solid #eee; }
+              </style>
+            </head>
+            <body>
+              <div class="container">
+                <div class="report-header">
+                  <h1>Evaluation Report: ${assignmentName}</h1>
+                  <p><strong>Subject:</strong> ${subject}</p>
+                  <p><strong>Overall Grade:</strong> <span style="font-size: 1.5em; font-weight: bold;">${fullReport.overallGrade}</span></p>
+                </div>
+      
+                <h2>Question-by-Question Breakdown</h2>
+                ${fullReport.questionByQuestionBreakdown.map(item => `
+                  <div class="question-item">
+                    <h3>${item.question} (Score: ${item.score})</h3>
+                    <h4>Student's Answer:</h4>
+                    <div class="answer">${item.extractedAnswer}</div>
+                    <h4>AI Feedback:</h4>
+                    <div class="feedback">${item.feedback}</div>
+                  </div>
+                `).join('')}
+      
+                <h2>Overall Summary & Reasoning</h2>
+                <p>${fullReport.overallReasoning}</p>
+    
+                <h2>Full Extracted Text (OCR)</h2>
+                <pre>${fullReport.extractedText}</pre>
+              </div>
+            </body>
+          </html>
+        `;
+      
+        const blob = new Blob([reportContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `grading-report-${assignmentName.replace(/\s+/g, '-')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
 
     if (!assignment) {
         return (
@@ -44,9 +104,15 @@ export default function GradeDetailsPage() {
 
     return (
         <div className="space-y-8">
-             <div>
-                <h1 className="font-headline text-3xl font-bold">{assignment.assignmentName}</h1>
-                <p className="text-muted-foreground">Detailed Evaluation Report</p>
+             <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 className="font-headline text-3xl font-bold">{assignment.assignmentName}</h1>
+                    <p className="text-muted-foreground">Detailed Evaluation Report</p>
+                </div>
+                <Button onClick={handleDownloadReport} variant="outline">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Report
+                </Button>
             </div>
 
             <Card className="bg-accent/20 border-accent">
