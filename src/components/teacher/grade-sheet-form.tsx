@@ -6,10 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { WebcamCapture } from './webcam-capture';
-import { Bot, FileUp, Loader2, Lightbulb, ClipboardPaste } from 'lucide-react';
+import { Bot, FileUp, Loader2, Lightbulb, ClipboardPaste, ChevronDown } from 'lucide-react';
 import { gradeAnswerSheet, GradeAnswerSheetOutput } from '@/ai/flows/grade-answer-sheets';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export function GradeSheetForm() {
   const { toast } = useToast();
@@ -96,7 +97,7 @@ export function GradeSheetForm() {
                   />
               </div>
               <Textarea 
-                  placeholder="Paste the Question Paper text here..." 
+                  placeholder="Paste the Question Paper text here, including questions and marks for each..." 
                   value={questionPaper} 
                   onChange={(e) => setQuestionPaper(e.target.value)}
                   className="h-32"
@@ -151,27 +152,56 @@ export function GradeSheetForm() {
                     </div>
                 )}
                 {result && (
-                    <Card className="bg-accent/20">
+                    <Card className="bg-accent/20 border-accent">
                         <CardHeader>
-                            <CardTitle className="flex items-center gap-2 font-headline">
-                              <span className="text-4xl">{result.grade}</span>
-                              <span>Official Grade</span>
-                            </CardTitle>
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <CardDescription>Overall Grade</CardDescription>
+                                    <CardTitle className="text-4xl font-bold">{result.overallGrade}</CardTitle>
+                                </div>
+                                <div className="text-right">
+                                    <h3 className="font-semibold">Summary</h3>
+                                    <p className="text-sm text-muted-foreground max-w-md">{result.overallReasoning}</p>
+                                </div>
+                            </div>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            <div className="space-y-2">
+                            <h3 className="font-headline text-2xl font-bold">Question by Question Breakdown</h3>
+                            <Accordion type="single" collapsible className="w-full">
+                                {result.questionByQuestionBreakdown.map((item, index) => (
+                                    <AccordionItem value={`item-${index}`} key={index}>
+                                        <AccordionTrigger>
+                                            <div className="flex w-full justify-between items-center pr-4">
+                                                <p className="truncate flex-1 text-left font-semibold">{item.question}</p>
+                                                <div className="ml-4 flex-shrink-0">
+                                                    <Badge variant="secondary">Score: {item.score}</Badge>
+                                                </div>
+                                            </div>
+                                        </AccordionTrigger>
+                                        <AccordionContent className="space-y-4">
+                                            <div>
+                                                <h4 className="font-semibold mb-2">Extracted Student Answer:</h4>
+                                                <div className="rounded-md border bg-background/50 p-3 text-sm">
+                                                    {item.extractedAnswer}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold mb-2">AI Feedback:</h4>
+                                                <div className="rounded-md border bg-yellow-100/50 dark:bg-yellow-900/20 p-3 text-sm text-yellow-900 dark:text-yellow-200">
+                                                    {item.feedback}
+                                                </div>
+                                            </div>
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                ))}
+                            </Accordion>
+                            
+                            <div className="space-y-2 pt-4">
                               <h3 className="flex items-center gap-2 font-semibold">
                                   <ClipboardPaste className="h-5 w-5 text-primary" />
-                                  Extracted Text
+                                  Full Extracted Text (OCR)
                               </h3>
                               <Textarea readOnly value={result.extractedText} className="h-40 resize-none bg-background/50" />
-                            </div>
-                            <div className="space-y-2">
-                            <h3 className="flex items-center gap-2 font-semibold">
-                                <Lightbulb className="h-5 w-5 text-primary" />
-                                Reasoning
-                            </h3>
-                            <p className="rounded-md border bg-background p-4 text-sm leading-relaxed text-muted-foreground">{result.reasoning}</p>
                             </div>
                         </CardContent>
                     </Card>
