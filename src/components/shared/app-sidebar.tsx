@@ -8,6 +8,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarMenuBadge,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/shared/logo';
 import Link from 'next/link';
@@ -18,6 +19,8 @@ type NavLink = {
   href: string;
   label: string;
   icon: React.ElementType;
+  badge?: string;
+  badgeColor?: string;
 };
 
 const navLinks: Record<'admin' | 'teacher' | 'student', NavLink[]> = {
@@ -28,7 +31,7 @@ const navLinks: Record<'admin' | 'teacher' | 'student', NavLink[]> = {
   teacher: [
     { href: '/teacher/dashboard', label: 'Dashboard', icon: LayoutGrid },
     { href: '/teacher/assignments', label: 'Assignments', icon: BookUser },
-    { href: '/teacher/students', label: 'Students', icon: GraduationCap },
+    { href: '/teacher/students', label: 'Roster', icon: GraduationCap, badge: 'New', badgeColor: 'bg-red-500 text-white' },
     { href: '/teacher/settings', label: 'Settings', icon: Settings },
   ],
   student: [
@@ -59,10 +62,7 @@ export function AppSidebar({ role }: AppSidebarProps) {
       <SidebarContent>
         <SidebarMenu>
           {links.map((link) => {
-            // Special handling for profile/settings to match nested routes if any
-            const isActive = link.href.includes('/profile') || link.href.includes('/settings')
-              ? pathname === link.href
-              : pathname.startsWith(link.href);
+            const isActive = pathname.startsWith(link.href);
 
             return (
               <SidebarMenuItem key={link.href}>
@@ -76,6 +76,11 @@ export function AppSidebar({ role }: AppSidebarProps) {
                     <span>{link.label}</span>
                   </Link>
                 </SidebarMenuButton>
+                {link.badge && (
+                    <SidebarMenuBadge className={link.badgeColor}>
+                        {link.badge}
+                    </SidebarMenuBadge>
+                )}
               </SidebarMenuItem>
             );
           })}
