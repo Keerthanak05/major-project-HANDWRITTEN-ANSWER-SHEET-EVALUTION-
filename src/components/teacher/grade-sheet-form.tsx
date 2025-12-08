@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { WebcamCapture } from './webcam-capture';
-import { Bot, FileUp, Loader2, ClipboardPaste, UploadCloud } from 'lucide-react';
+import { Bot, FileUp, Loader2, ClipboardPaste, UploadCloud, Download } from 'lucide-react';
 import { gradeAnswerSheet, GradeAnswerSheetOutput } from '@/ai/flows/grade-answer-sheets';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
@@ -100,6 +100,60 @@ export function GradeSheetForm() {
     }
   };
 
+  const handleDownloadReport = () => {
+    if (!result) return;
+  
+    const reportContent = `
+      <html>
+        <head>
+          <title>Grading Report - ${subject}</title>
+          <style>
+            body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+            h1, h2, h3 { color: #333; }
+            .result-header { background-color: #f2f2f2; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+            .question { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+            .feedback { background-color: #fffbe6; border-left: 4px solid #facc15; padding: 10px; margin-top: 10px; }
+            .answer { background-color: #f9fafb; padding: 10px; border: 1px solid #e5e7eb; border-radius: 4px; margin-top: 10px; white-space: pre-wrap; }
+          </style>
+        </head>
+        <body>
+          <div class="result-header">
+            <h1>Evaluation Report</h1>
+            <p><strong>Subject:</strong> ${subject || 'N/A'}</p>
+            <p><strong>Overall Grade:</strong> <h2>${result.overallGrade}</h2></p>
+          </div>
+  
+          <h2>Question-by-Question Breakdown</h2>
+          ${result.questionByQuestionBreakdown.map(item => `
+            <div class="question">
+              <h3>${item.question} (Score: ${item.score})</h3>
+              <h4>Student's Answer:</h4>
+              <div class="answer">${item.extractedAnswer}</div>
+              <h4>AI Feedback:</h4>
+              <div class="feedback">${item.feedback}</div>
+            </div>
+          `).join('')}
+  
+          <h2>Overall Summary & Reasoning</h2>
+          <p>${result.overallReasoning}</p>
+
+          <h2>Full Extracted Text (OCR)</h2>
+          <pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f9fafb; padding: 15px; border-radius: 5px; border: 1px solid #eee;">${result.extractedText}</pre>
+        </body>
+      </html>
+    `;
+  
+    const blob = new Blob([reportContent], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `grading-report-${subject.replace(/\s+/g, '-') || 'evaluation'}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="w-full">
       <Card>
@@ -183,42 +237,49 @@ export function GradeSheetForm() {
                                     <CardDescription>Overall Grade</CardDescription>
                                     <CardTitle className="text-4xl font-bold">{result.overallGrade}</CardTitle>
                                 </div>
-                                <div className="text-right">
-                                    <h3 className="font-semibold">Summary</h3>
-                                    <p className="text-sm text-muted-foreground max-w-md">{result.overallReasoning}</p>
-                                </div>
+                                <Button onClick={handleDownloadReport} variant="outline">
+                                    <Download className="mr-2 h-4 w-4"/>
+                                    Download Report
+                                </Button>
                             </div>
                         </CardHeader>
-                        <CardContent className="space-y-4">
-                            <h3 className="font-headline text-2xl font-bold">Question by Question Breakdown</h3>
-                            <Accordion type="single" collapsible className="w-full">
-                                {result.questionByQuestionBreakdown.map((item, index) => (
-                                    <AccordionItem value={`item-${index}`} key={index}>
-                                        <AccordionTrigger>
-                                            <div className="flex w-full justify-between items-center pr-4">
-                                                <p className="truncate flex-1 text-left font-semibold">{item.question}</p>
-                                                <div className="ml-4 flex-shrink-0">
-                                                    <Badge variant="secondary">Score: {item.score}</Badge>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-2xl font-bold mb-4">Question-by-Question Breakdown</h3>
+                                <Accordion type="single" collapsible className="w-full">
+                                    {result.questionByQuestionBreakdown.map((item, index) => (
+                                        <AccordionItem value={`item-${index}`} key={index}>
+                                            <AccordionTrigger>
+                                                <div className="flex w-full justify-between items-center pr-4">
+                                                    <p className="truncate flex-1 text-left font-semibold">{item.question}</p>
+                                                    <div className="ml-4 flex-shrink-0">
+                                                        <Badge variant="secondary">Score: {item.score}</Badge>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent className="space-y-4">
-                                            <div>
-                                                <h4 className="font-semibold mb-2">Extracted Student Answer:</h4>
-                                                <div className="rounded-md border bg-background/50 p-3 text-sm">
-                                                    {item.extractedAnswer}
+                                            </AccordionTrigger>
+                                            <AccordionContent className="space-y-4">
+                                                <div>
+                                                    <h4 className="font-semibold mb-2">Extracted Student Answer:</h4>
+                                                    <div className="rounded-md border bg-background/50 p-3 text-sm">
+                                                        {item.extractedAnswer}
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div>
-                                                <h4 className="font-semibold mb-2">AI Feedback:</h4>
-                                                <div className="rounded-md border bg-yellow-100/50 dark:bg-yellow-900/20 p-3 text-sm text-yellow-900 dark:text-yellow-200">
-                                                    {item.feedback}
+                                                <div>
+                                                    <h4 className="font-semibold mb-2">AI Feedback:</h4>
+                                                    <div className="rounded-md border bg-yellow-100/50 dark:bg-yellow-900/20 p-3 text-sm text-yellow-900 dark:text-yellow-200">
+                                                        {item.feedback}
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                ))}
-                            </Accordion>
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    ))}
+                                </Accordion>
+                            </div>
+                            
+                            <div>
+                                <h3 className="font-headline text-2xl font-bold mb-4">Overall Summary & Reasoning</h3>
+                                <p className="text-sm text-muted-foreground">{result.overallReasoning}</p>
+                            </div>
                             
                             <div className="space-y-2 pt-4">
                               <h3 className="flex items-center gap-2 font-semibold">
