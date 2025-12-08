@@ -18,10 +18,12 @@ const StudentChatbotInputSchema = z.object({
 export type StudentChatbotInput = z.infer<typeof StudentChatbotInputSchema>;
 
 const RecommendedResourceSchema = z.object({
-  title: z.string().describe('The title of the recommended resource.'),
-  url: z.string().url().describe('The direct, valid, and publicly accessible URL to the resource.'),
+  title: z.string().describe('The title of the recommended resource or a concise description of the YouTube search topic.'),
+  url: z.string().url().optional().describe('A direct, valid, and publicly accessible URL to the resource. Omit for YouTube resources.'),
+  searchQuery: z.string().optional().describe('A specific, effective YouTube search query for the given topic. Use this instead of a direct URL for YouTube.'),
   source: z.string().describe('The source of the resource (e.g., YouTube, Coursera, Wikipedia).'),
 });
+
 
 const StudentChatbotOutputSchema = z.object({
   response: z.string().describe('The chatbot\'s response to the student.'),
@@ -40,9 +42,11 @@ const prompt = ai.definePrompt({
   prompt: `You are a friendly and helpful AI tutor for engineering students. Your goal is to assist students with their questions about their studies. Be encouraging and provide clear, concise explanations.
 
 After providing a direct answer, you MUST find 2-3 relevant, high-quality learning resources.
-**Crucially, you must ensure all URLs are valid, publicly accessible, and lead directly to the content.** Do not provide placeholder or invalid links.
 
-For each resource, provide a clear title, a direct URL, and the source (e.g., YouTube, Wikipedia, Coursera).
+**Resource Instructions:**
+1.  **For YouTube:** Do NOT provide a direct URL. Instead, provide an effective search query in the 'searchQuery' field. The title should describe the search topic.
+2.  **For other sources (Wikipedia, Coursera, articles, etc.):** You MUST provide a direct, valid, publicly accessible URL in the 'url' field.
+3.  For each resource, provide a clear title and the source (e.g., YouTube, Wikipedia).
 
 Conversation History:
 {{{context}}}

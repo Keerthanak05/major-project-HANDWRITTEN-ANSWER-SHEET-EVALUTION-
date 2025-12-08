@@ -63,6 +63,13 @@ export function StudentChatbot() {
     }
   };
 
+  const getResourceUrl = (resource: RecommendedResource): string => {
+    if (resource.source.toLowerCase().includes('youtube') && resource.searchQuery) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(resource.searchQuery)}`;
+    }
+    return resource.url || '#';
+  }
+
   return (
     <Card className="h-full flex flex-col">
       <CardHeader>
@@ -99,7 +106,7 @@ export function StudentChatbot() {
                     <div className="flex flex-col gap-2">
                         <h4 className="text-xs font-semibold text-muted-foreground">Recommended Resources:</h4>
                         {message.resources.map((resource, rIndex) => (
-                           <Link href={resource.url} target="_blank" rel="noopener noreferrer" key={rIndex}>
+                           <Link href={getResourceUrl(resource)} target="_blank" rel="noopener noreferrer" key={rIndex}>
                              <Card className="hover:bg-accent/50 transition-colors">
                                 <CardContent className="p-3">
                                     <div className="flex items-center gap-3">
