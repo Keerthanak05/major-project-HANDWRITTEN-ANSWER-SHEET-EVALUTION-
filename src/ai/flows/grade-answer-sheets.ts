@@ -26,7 +26,6 @@ const GradeAnswerSheetInputSchema = z.object({
     .string()
     .optional()
     .describe('Optional file (PDF, PNG, JPG) of a reference textbook, as a data URI.'),
-  grade: z.string().optional().describe('Optional Grade of the student.'),
 });
 export type GradeAnswerSheetInput = z.infer<typeof GradeAnswerSheetInputSchema>;
 
@@ -68,9 +67,6 @@ Follow these steps with precision:
 6.  **Calculate Overall Grade:** Based on the scores for individual questions, calculate an overall letter grade (e.g., A, B+, C-).
 7.  **Provide Overall Reasoning:** Write a brief summary of the student's overall performance.
 8.  **Format Output:** Return a JSON object containing ALL the required fields as defined in the output schema.
-
-**Contextual Information:**
-*   **Student's Grade Level:** {{{grade}}}
 
 **Student's Submission & Context Files:**
 *   **Answer Sheet:** {{media url=answerSheetDataUri}}
