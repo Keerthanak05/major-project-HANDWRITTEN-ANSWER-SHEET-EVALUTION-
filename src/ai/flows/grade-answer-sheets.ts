@@ -53,7 +53,7 @@ const prompt = ai.definePrompt({
   name: 'gradeAnswerSheetPrompt',
   input: {schema: GradeAnswerSheetInputSchema},
   output: {schema: GradeAnswerSheetOutputSchema},
-  model: 'gemini-1.5-pro-latest',
+  model: 'gemini-1.5-pro',
   prompt: `You are an expert AI Grading Assistant for university-level Engineering Exams. Your primary task is to evaluate a handwritten answer sheet with exceptional accuracy and provide a detailed, question-by-question breakdown.
 
 First, perform OCR on the answer sheet to extract all handwritten text. Then, for each question on the question paper, find the corresponding answer in the extracted text. Evaluate the answer based on the question paper and the optional reference textbook.
