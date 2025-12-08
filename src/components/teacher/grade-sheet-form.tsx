@@ -5,7 +5,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { WebcamCapture } from './webcam-capture';
 import { Bot, FileUp, Loader2, Lightbulb, ClipboardPaste } from 'lucide-react';
 import type { ReferenceMaterial } from '@/lib/data';
@@ -20,7 +19,9 @@ interface GradeSheetFormProps {
 export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
   const { toast } = useToast();
   const [answerSheetDataUri, setAnswerSheetDataUri] = useState<string | null>(null);
-  const [selectedMaterialId, setSelectedMaterialId] = useState<string | undefined>(undefined);
+  const [questionPaper, setQuestionPaper] = useState('');
+  const [referenceTextbook, setReferenceTextbook] = useState('');
+  const [grade, setGrade] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<GradeAnswerSheetOutput | null>(null);
   const [activeTab, setActiveTab] = useState<'webcam' | 'upload'>('webcam');
@@ -43,10 +44,10 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
   };
 
   const handleSubmit = async () => {
-    if (!answerSheetDataUri || !selectedMaterialId) {
+    if (!answerSheetDataUri || !questionPaper) {
       toast({
         title: 'Missing Information',
-        description: 'Please provide an answer sheet and select a reference material.',
+        description: 'Please provide an answer sheet and the question paper content.',
         variant: 'destructive',
       });
       return;
@@ -56,16 +57,11 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
     setResult(null);
 
     try {
-      const selectedMaterial = referenceMaterials.find((m) => m.id === selectedMaterialId);
-      if (!selectedMaterial) {
-        throw new Error('Selected reference material not found.');
-      }
-      
       const aiResult = await gradeAnswerSheet({
         answerSheetDataUri,
-        questionPaper: selectedMaterial.questionPaperContent,
-        referenceTextbook: selectedMaterial.textbookContent,
-        grade: selectedMaterial.grade,
+        questionPaper,
+        referenceTextbook,
+        grade,
       });
 
       setResult(aiResult);
@@ -81,8 +77,6 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
     }
   };
 
-  const selectedMaterial = referenceMaterials.find((m) => m.id === selectedMaterialId);
-
   return (
     <Card className="w-full">
       <CardHeader>
@@ -91,21 +85,30 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <div className="space-y-6">
-          <div className="space-y-2">
-            <Label>1. Select Reference Material</Label>
-            <Select onValueChange={setSelectedMaterialId} value={selectedMaterialId}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select a subject and grade..." />
-              </SelectTrigger>
-              <SelectContent>
-                {referenceMaterials.map((material) => (
-                  <SelectItem key={material.id} value={material.id}>
-                    {material.subject} - Grade {material.grade}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+           <div className="space-y-4">
+              <Label>1. Enter Grading Context</Label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Input 
+                      placeholder="Grade (e.g., Year 2)" 
+                      value={grade} 
+                      onChange={(e) => setGrade(e.target.value)} 
+                  />
+              </div>
+              <Textarea 
+                  placeholder="Paste the Question Paper text here..." 
+                  value={questionPaper} 
+                  onChange={(e) => setQuestionPaper(e.target.value)}
+                  className="h-24"
+                  required
+              />
+              <Textarea 
+                  placeholder="Paste Reference Textbook content here (Optional)..." 
+                  value={referenceTextbook}
+                  onChange={(e) => setReferenceTextbook(e.target.value)}
+                  className="h-24"
+              />
           </div>
+
 
           <div className="space-y-2">
             <Label>2. Provide Answer Sheet</Label>
@@ -133,7 +136,7 @@ export function GradeSheetForm({ referenceMaterials }: GradeSheetFormProps) {
             {answerSheetDataUri && !result && <p className="text-sm text-green-600">Answer sheet ready for grading.</p>}
           </div>
 
-          <Button onClick={handleSubmit} disabled={isLoading || !answerSheetDataUri || !selectedMaterialId} className="w-full">
+          <Button onClick={handleSubmit} disabled={isLoading || !answerSheetDataUri || !questionPaper} className="w-full">
             {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
             Grade with AI
           </Button>
